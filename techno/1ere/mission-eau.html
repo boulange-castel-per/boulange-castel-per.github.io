@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission eau</title>
+<meta name="claude:search" content="Jeu pédagogique en pointer-cliquer pour réviser l'eau en boulangerie-pâtisserie (Bac Pro, S2.1.2). Le joueur classe les usages selon les états de l'eau, remet dans l'ordre les étapes de potabilisation, repère une eau potable, associe types d'eau, dureté et rôles, puis calcule la température de l'eau de coulage. Ambiance bleue et aquatique, avec étoiles et score à la fin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EAF4FB,#0C1A26);--ink:light-dark(#10283D,#E6F2FB);--crust:#1C5C93;--wood:light-dark(#CFE5F4,#173246);--card:light-dark(#FFFFFF,#13283A);--line:light-dark(#A9CDE6,#2B4D68);--red:#F07A2E;--ok:#2F9E5B;--soft:light-dark(#4A6C88,#9CC0DA)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.f{font-family:Fredoka,Nunito,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,.it:focus-visible,.tg:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--crust);color:#FFF4E0;padding:14px 16px 0;position:relative;overflow:hidden}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700}
+.top p{margin:4px 0 12px;font-size:16px;opacity:.9}
+.awn{height:30px;margin:0 -16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 0H120V12Q90 26 60 12T0 12Z' fill='%231C5C93'/%3E%3Cpath d='M0 12Q30 -2 60 12T120 12' fill='none' stroke='%235FB0F0' stroke-width='4'/%3E%3C/svg%3E") repeat-x top/120px 30px}
+.dots{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px}
+.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,244,224,.15);font:600 15px Fredoka;border:2px solid rgba(255,244,224,.35)}
+.dots span.on{background:#FFD23F;color:#2E1B0E;border-color:#FFD23F}
+.dots span.done{background:#FFF4E0;color:var(--crust);border-color:#FFF4E0}
+</style>
+<header class="top"><div class="in">
+<div><h1>Mission eau</h1><p>Révision S2.1.2 · L'eau en boulangerie-pâtisserie</p></div>
+<div class="dots" id="dots"></div>
+</div><div class="awn"></div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar h2{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1}
+.bar .ask{font-size:17px;color:var(--soft);font-weight:700;flex-basis:100%}
+.score{font:600 18px Fredoka;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--wood);border-radius:22px;padding:14px;border:3px solid var(--line);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.panel h3{margin:0 0 10px;font-size:18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.it{background:var(--card);border:3px solid transparent;border-radius:16px;padding:6px 6px 8px;text-align:center;transition:transform .15s,border-color .15s,opacity .3s;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px}
+.it canvas{width:100%;max-width:150px;aspect-ratio:4/3}
+.it b{font:600 16px Fredoka;line-height:1.15}
+.it.sel{border-color:var(--red);transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.it.gone{opacity:0;pointer-events:none;transform:scale(.6)}
+.it.txt{justify-content:center;padding:12px 10px;min-height:64px}
+.it.txt b{font:700 16px Nunito}
+.it.hit{border-color:var(--ok);background:light-dark(#E3F5E9,#173322)}
+.it.hit small{color:var(--ok);font-weight:800}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tg{background:var(--card);border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:96px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background .15s}
+.tg.ready{border-color:var(--red);border-style:solid}
+.tg h4{margin:0;font:600 17px Fredoka;line-height:1.15}
+.tg .got{display:flex;flex-wrap:wrap;gap:4px}
+.tg .got span{background:light-dark(#E3F5E9,#173322);color:var(--ok);border-radius:999px;padding:2px 9px;font-weight:800;font-size:14px}
+.tg .got canvas{width:64px;aspect-ratio:4/3}
+.bubble{display:flex;gap:12px;align-items:center;margin:0 0 14px;position:sticky;top:8px;z-index:5;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;min-height:72px}
+.bubble canvas{width:56px;height:56px;flex:none}
+.bubble p{margin:0;font-weight:700}
+.bubble.bad{border-color:var(--red)}.bubble.good{border-color:var(--ok)}
+.next{margin-top:14px;display:none;background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-size:20px;font-weight:600;min-height:48px;box-shadow:0 5px 0 #8E2416}
+.next.show{display:inline-block}
+.label{background:#FFFDF6;color:#2E1B0E;border-radius:10px;padding:14px 16px;border:2px solid #CDB894;box-shadow:0 6px 0 rgba(0,0,0,.12);transform:rotate(-1deg);max-width:420px}
+.label .row{border-bottom:2px dotted #CDB894;padding:8px 0;min-height:42px;font-weight:800;color:#B9A27C}
+.label .row.f{color:#2E1B0E}
+.recipe{background:#FFFDF6;color:#2E1B0E;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.recipe canvas{width:150px;aspect-ratio:4/3;flex:none}
+.recipe h3{margin:0}
+.end{text-align:center;padding:24px 10px}
+.end h2{font-size:clamp(32px,5vw,48px);margin:8px 0}
+.stars{font:700 40px Fredoka;color:#E8A900;letter-spacing:4px}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:18px 0;text-align:left}
+.recap div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.pipe{display:grid;gap:8px;counter-reset:s}
+.st{display:flex;align-items:center;gap:10px;background:var(--card);border:3px dashed var(--line);border-radius:14px;padding:6px 10px;min-height:46px}
+.st span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:600 16px Fredoka;flex:none}
+.st b{font:600 17px Fredoka;color:var(--soft)}
+.st.f{border-style:solid;border-color:#5FB0F0;background:light-dark(#E3F1FB,#14324A)}.st.f span{background:#1C5C93;color:#fff}.st.f b{color:var(--ink)}
+.calc{background:var(--card);border-radius:16px;padding:14px;text-align:center}.calc canvas{width:160px;aspect-ratio:4/3}
+.calc .f{font:600 22px Fredoka;margin:6px 0}.calc .frm{display:inline-block;background:#1C5C93;color:#fff;border-radius:10px;padding:6px 12px;font-weight:800}
+.it.big{min-height:90px}.it.big b{font:600 28px Fredoka}
+.it:disabled{cursor:default}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main>
+<div class="bar"><h2 id="ttl">Chargement…</h2><span class="score" id="score">0 erreur</span><div class="ask" id="ask"></div></div>
+<div class="bubble" id="bub"><canvas id="chef" width="112" height="112"></canvas><p id="msg">Bienvenue au labo ! Clique sur une carte, puis sur l'endroit où elle doit aller.</p></div>
+<div id="game"></div>
+<button class="next" id="next">Mission suivante</button>
+<p class="note">Révision du cours S2.1.2 de Bac Pro Boulangerie-Pâtisserie, Lycée Le Castel. Dessins réalisés pour ce jeu. <a href="./" style="color:inherit;font-weight:800">Retour aux révisions de la classe</a></p>
+</main>
+
+<script src="../../assets/dessins.js"></script>
+<script>
+{
+// ---------- sprites ----------
+function lg(x0, y0, x1, y1, st) { const g = ctx.createLinearGradient(x0, y0, x1, y1); st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g; }
+function iceO(x, y, s, r) { ice(x, y, s, r); ctx.save(); ctx.translate(x, y); ctx.rotate(r); rr(-s / 2, -s / 2, s, s, s * .16); ctx.strokeStyle = '#5E9CCB'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore(); }
+function chefSprite() { ctx.fillStyle = '#F2C7A0'; ctx.beginPath(); ctx.arc(56, 66, 30, 0, 7); ctx.fill(); ctx.strokeStyle = '#A86E46'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(30, 48); ctx.bezierCurveTo(10, 40, 18, 8, 40, 16); ctx.bezierCurveTo(44, -2, 70, -2, 74, 16); ctx.bezierCurveTo(96, 8, 102, 40, 82, 48); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#B9BDC4'; ctx.stroke(); ctx.fillRect(30, 40, 52, 12); ctx.strokeRect(30, 40, 52, 12);
+  ctx.fillStyle = '#2E1B0E'; ctx.beginPath(); ctx.arc(46, 64, 3.6, 0, 7); ctx.arc(66, 64, 3.6, 0, 7); ctx.fill(); ctx.strokeStyle = '#2E1B0E'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(56, 72, 11, .3, Math.PI - .3); ctx.stroke();
+  ctx.fillStyle = '#7A3E17'; ctx.beginPath(); ctx.moveTo(38, 82); ctx.quadraticCurveTo(56, 74, 74, 82); ctx.quadraticCurveTo(56, 88, 38, 82); ctx.fill(); }
+const SP = {
+  coulage: () => { // pétrin + eau versée
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(200, 262, 150, 16, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(60, 150); ctx.lineTo(340, 150); ctx.lineTo(300, 260); ctx.lineTo(100, 260); ctx.closePath(); ctx.fillStyle = lg(60, 0, 340, 0, ['#8D96A3', '#E3E8EE', '#9AA4B0']); ctx.fill(); ctx.strokeStyle = '#5B6470'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(200, 152, 140, 22, 0, 0, 7); ctx.fillStyle = '#F0E6CC'; ctx.fill();
+    ctx.fillStyle = 'rgba(95,176,240,.75)'; ctx.beginPath(); ctx.ellipse(200, 154, 50, 10, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(270, 40); ctx.rotate(.6); rr(-40, -30, 80, 90, 10); ctx.fillStyle = 'rgba(200,230,255,.7)'; ctx.fill(); ctx.strokeStyle = '#4C8DC4'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = 'rgba(95,176,240,.7)'; ctx.fillRect(-38, 10, 76, 48); ctx.restore();
+    ctx.strokeStyle = 'rgba(95,176,240,.85)'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(228, 80); ctx.quadraticCurveTo(206, 110, 202, 148); ctx.stroke(); },
+  sirop: () => { ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(190, 255, 140, 16, 0, 0, 7); ctx.fill();
+    rr(70, 130, 240, 120, 18); ctx.fillStyle = lg(70, 0, 310, 0, ['#8D96A3', '#E3E8EE', '#9AA4B0']); ctx.fill(); ctx.strokeStyle = '#5B6470'; ctx.lineWidth = 4; ctx.stroke();
+    rr(300, 160, 90, 22, 10); ctx.fillStyle = '#2E2E36'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(190, 132, 120, 18, 0, 0, 7); ctx.fillStyle = '#F2B54A'; ctx.fill(); ctx.strokeStyle = '#5B6470'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(160, 128, 40, 6, 0, 0, 7); ctx.fill(); },
+  glacons: () => { glass(200, 270, 190, 220, .55, 'rgba(95,176,240,.45)', 0); iceO(170, 150, 70, -.25); iceO(235, 140, 64, .3); iceO(205, 200, 60, .1); },
+  sorbet: () => { ctx.beginPath(); ctx.moveTo(110, 170); ctx.lineTo(290, 170); ctx.lineTo(240, 230); ctx.lineTo(160, 230); ctx.closePath(); ctx.fillStyle = 'rgba(200,230,255,.6)'; ctx.fill(); ctx.strokeStyle = '#7FB3D5'; ctx.lineWidth = 4; ctx.stroke(); rr(190, 230, 20, 40, 4); ctx.fill(); ctx.stroke(); rr(140, 268, 120, 14, 6); ctx.fill(); ctx.stroke();
+    [[160, 150, '#F26B6B'], [240, 150, '#F4D35E'], [200, 115, '#9BD67A']].forEach(([x, y, c]) => { ctx.beginPath(); ctx.arc(x, y, 44, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.ellipse(x - 14, y - 16, 12, 6, -.5, 0, 7); ctx.fill(); }); },
+  four: () => { rr(40, 40, 320, 230, 18); ctx.fillStyle = '#4A505A'; ctx.fill(); rr(70, 80, 260, 160, 10); ctx.fillStyle = '#E8823A'; ctx.fill();
+    loaf(200, 215, 220, 50, { kind: 'baguette', crust: '#D3923F', score: 'baguette', seed: 4 });
+    ctx.save(); ctx.beginPath(); rr(70, 80, 260, 160, 10); ctx.clip(); steam(200, 190, .5, 4, 110, '255,255,255'); ctx.restore(); rr(70, 50, 260, 18, 6); ctx.fillStyle = '#2B2F36'; ctx.fill(); },
+  choux: () => { ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(200, 250, 150, 16, 0, 0, 7); ctx.fill();
+    [[130, 200, 62], [270, 200, 62], [200, 150, 70]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, Math.PI * .95, Math.PI * 2.05); ctx.lineTo(x + r, y + 30); ctx.lineTo(x - r, y + 30); ctx.closePath(); ctx.fillStyle = lg(0, y - r, 0, y + 30, ['#F0B45E', '#B86A24']); ctx.fill(); ctx.strokeStyle = '#7A3E12'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = 'rgba(122,62,18,.5)'; ctx.beginPath(); ctx.moveTo(x - r * .6, y - r * .3); ctx.quadraticCurveTo(x, y - r * .1, x + r * .6, y - r * .35); ctx.stroke(); });
+    steam(200, 90, .3, 3, 70, '200,215,230'); },
+};
+function paint(cv, name) { cv.width = 400; cv.height = 300; ctx = cv.getContext('2d'); ctx.clearRect(0, 0, 400, 300); SP[name] && SP[name](); }
+function paintAll(root) { root.querySelectorAll('canvas[data-s]').forEach(c => paint(c, c.dataset.s)); }
+{ const c = document.getElementById('chef'); ctx = c.getContext('2d'); chefSprite(); }
+
+// ---------- missions ----------
+const L = [
+  { t: 'Les 3 états de l\'eau', ask: 'Dans quel état est l\'eau dans chaque situation ? Clique sur la carte, puis sur le bon état.', type: 'sort',
+    tg: [['liq', 'Liquide (entre 0 et 100 °C)'], ['sol', 'Solide (sous 0 °C)'], ['gaz', 'Gazeux : vapeur (au-delà de 100 °C)']],
+    it: [['coulage', 'Eau de coulage au pétrissage', 'liq', 'L\'eau de coulage est liquide : elle hydrate la pâte.'], ['sirop', 'Sirop pour baba', 'liq', 'Un sirop, c\'est de l\'eau liquide avec du sucre dissous.'], ['glacons', 'Glaçons pour refroidir la pâte', 'sol', 'La glace est l\'état solide : elle refroidit la pâte en été.'], ['sorbet', 'Sorbet', 'sol', 'Le sorbet est glacé : eau à l\'état solide.'], ['four', 'Buée dans le four', 'gaz', 'La buée, c\'est de la vapeur : elle donne une croûte brillante.'], ['choux', 'Gonflement des choux', 'gaz', 'L\'eau de la pâte se transforme en vapeur : le chou gonfle.']] },
+  { t: 'De la rivière au robinet', ask: 'Remets les étapes de l\'usine de potabilisation dans l\'ordre : clique de la 1re à la dernière.', type: 'order',
+    it: [['Captage', 'On pompe l\'eau brute (rivière, nappe).'], ['Dégrillage', 'Des grilles arrêtent les gros déchets.'], ['Floculation - décantation', 'Les particules forment des flocons qui tombent au fond.'], ['Filtration sur sable', 'Le sable retient les dernières particules.'], ['Ozonation', 'L\'ozone détruit virus et bactéries.'], ['Charbon actif', 'Il piège pesticides et micropolluants.'], ['Chloration', 'Un peu de chlore protège l\'eau jusqu\'au robinet.'], ['Distribution', 'Château d\'eau, puis réseau jusqu\'au robinet.']] },
+  { t: 'Une eau potable ?', ask: 'Clique sur les 4 critères d\'une eau potable.', type: 'pick',
+    it: [['Sans germes pathogènes', true, 'Pas de microbes dangereux'], ['Respecte les taux réglementés', true, 'Normes françaises et européennes'], ['Limpide, inodore, bon goût', true, 'Qualités visibles et gustatives'], ['Contient 0,1 à 0,5 g/L de sels minéraux', true, 'L\'eau potable n\'est pas une eau pure'], ['Totalement pure, sans aucun minéral', false, 'Faux : l\'eau potable contient des sels minéraux.'], ['Forcément gazeuse', false, 'Non : la plupart des eaux potables sont plates.'], ['Toujours à 4 °C', false, 'La température ne définit pas la potabilité.'], ['Obligatoirement en bouteille', false, 'L\'eau du robinet est potable.']] },
+  { t: 'Les types d\'eau', ask: 'Associe chaque usage au bon type d\'eau.', type: 'sort',
+    tg: [['rob', 'Eau du robinet'], ['src', 'Eau de source'], ['min', 'Eau minérale naturelle'], ['gaz', 'Eau gazeuse']],
+    it: [[null, 'L\'eau de tous les jours au fournil', 'rob', 'L\'eau du robinet est la plus utilisée en boulangerie.'], [null, 'Pâtisserie fine, confiserie', 'src', 'L\'eau de source vient de nappes non polluées.'], [null, 'Composition stable garantie, mais rare car chère', 'min', 'L\'eau minérale a une composition constante, mais coûte cher.'], [null, 'Pâtes à frire et beignets plus légers', 'gaz', 'Le CO₂ de l\'eau gazeuse allège les pâtes à frire.']] },
+  { t: 'La dureté de l\'eau (TH)', ask: 'Range chaque carte : eau douce, idéale ou dure ?', type: 'sort',
+    tg: [['dou', 'Eau douce : moins de 15 °f'], ['ide', 'Idéale : 15 à 30 °f'], ['dur', 'Eau dure : plus de 30 °f']],
+    it: [[null, 'TH = 8 °f', 'dou', '8 °f, c\'est moins de 15 : eau douce.'], [null, 'Pâte collante, fermentation trop rapide', 'dou', 'C\'est l\'effet d\'une eau trop douce.'], [null, 'TH = 22 °f', 'ide', '22 °f est entre 15 et 30 : idéal.'], [null, 'Gluten bien structuré, bonne fermentation', 'ide', 'C\'est ce qu\'on obtient avec une eau idéale.'], [null, 'TH = 42 °f', 'dur', '42 °f, c\'est plus de 30 : eau dure.'], [null, 'Pâte tenace, croûte moins brillante, calcaire', 'dur', 'Ce sont les défauts d\'une eau trop dure (solution : un adoucisseur).']] },
+  { t: 'Les 5 rôles de l\'eau', ask: 'Quel rôle joue l\'eau dans chaque exemple ?', type: 'sort',
+    tg: [['hyd', 'Agent d\'hydratation'], ['cui', 'Agent de cuisson'], ['dev', 'Agent de développement'], ['sol', 'Agent solvant'], ['ref', 'Agent de refroidissement']],
+    it: [[null, 'L\'amidon et le gluten absorbent l\'eau pour former la pâte', 'hyd', 'Hydratation : l\'amidon absorbe 1/3 de son poids, le gluten 3 fois.'], [null, 'Cuisson au bain-marie, buée au four', 'cui', 'L\'eau et la vapeur transmettent la chaleur : agent de cuisson.'], [null, 'L\'humidité permet la fermentation et rend le gluten élastique', 'dev', 'C\'est l\'agent de développement.'], [null, 'Le sel et le sucre se dissolvent pour faire un sirop', 'sol', 'L\'eau dissout : c\'est un solvant.'], [null, 'Eau glacée pour garder une pâte fraîche en été', 'ref', 'Eau glacée = agent de refroidissement.']] },
+  { t: 'Calcule l\'eau de coulage', ask: 'T° eau = Température de base − T° farine − T° ambiance. Choisis le bon résultat.', type: 'quiz',
+    q: [['Température de base 60, farine 20 °C, fournil 22 °C', ['18 °C', '22 °C', '102 °C', '38 °C'], 0, '60 − 20 − 22 = 18 °C.'],
+        ['Température de base 54, farine 18 °C, fournil 20 °C', ['20 °C', '16 °C', '92 °C', '36 °C'], 1, '54 − 18 − 20 = 16 °C.'],
+        ['En été : base 60, farine 24 °C, fournil 26 °C', ['14 °C', '50 °C', '10 °C', '34 °C'], 2, '60 − 24 − 26 = 10 °C : on utilise de l\'eau glacée.']] },
+];
+
+// ---------- moteur ----------
+const $ = id => document.getElementById(id);
+let lv = 0, err = 0, errs = [], sel = null, left = 0;
+function say(t, k) { $('msg').textContent = t; $('bub').className = 'bubble' + (k ? ' ' + k : ''); }
+function setScore() { $('score').textContent = err + (err > 1 ? ' erreurs' : ' erreur'); }
+function dots() { $('dots').innerHTML = L.map((l, i) => `<span class="${i < lv ? 'done' : i === lv ? 'on' : ''}">${i + 1}</span>`).join('') + `<span class="${lv >= L.length ? 'on' : ''}">★</span>`; }
+function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+function shuffle(a, seed) { const r = rng(seed); return a.map(x => [r(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]); }
+function bad(el, t) { err++; setScore(); errs[lv] = err; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); say(t, 'bad'); }
+
+function load(i) {
+  lv = i; err = 0; sel = null; setScore(); dots(); $('next').classList.remove('show');
+  if (i >= L.length) return finish();
+  const m = L[i]; $('ttl').textContent = `${i + 1}. ${m.t}`; $('ask').textContent = m.ask;
+  say(i === 0 ? 'Bienvenue au labo ! Clique sur une carte, puis sur l\'endroit où elle doit aller.' : 'À toi de jouer !');
+  const g = $('game');
+  if (m.type === 'sort') {
+    left = m.it.length;
+    const its = shuffle(m.it.map((x, k) => [...x, k]), i * 7 + 3);
+    g.innerHTML = `<div class="stage"><div class="panel"><h3>Les cartes</h3><div class="items">${its.map(([s, n, , , k]) => s ? `<button class="it" data-k="${k}"><canvas data-s="${s}"></canvas><b>${esc(n)}</b></button>` : `<button class="it txt" data-k="${k}"><b>${esc(n)}</b></button>`).join('')}</div></div>
+      <div class="panel"><h3>Où va-t-elle ?</h3><div class="tgs">${m.tg.map(([id, n]) => `<button class="tg" data-t="${id}"><h4>${esc(n)}</h4><div class="got"></div></button>`).join('')}</div></div></div>`;
+    paintAll(g);
+    g.querySelectorAll('.it').forEach(b => b.onclick = () => { g.querySelectorAll('.it').forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); g.querySelectorAll('.tg').forEach(x => x.classList.add('ready')); say('Bien. Maintenant, clique sur la bonne case.'); });
+    g.querySelectorAll('.tg').forEach(t => t.onclick = () => {
+      if (!sel) { say('Choisis d\'abord une carte.'); return; }
+      const it = m.it[+sel.dataset.k];
+      if (it[2] === t.dataset.t) {
+        const got = t.querySelector('.got');
+        if (it[0]) { const c = document.createElement('canvas'); got.appendChild(c); paint(c, it[0]); } else { const s = document.createElement('span'); s.textContent = it[1].length > 34 ? it[1].slice(0, 32) + '…' : it[1]; got.appendChild(s); }
+        sel.classList.add('gone'); sel.classList.remove('sel'); sel = null; left--; say('Bravo ! ' + it[3], 'good');
+        g.querySelectorAll('.tg').forEach(x => x.classList.remove('ready'));
+        if (!left) done();
+      } else bad(t, 'Pas tout à fait… ' + it[3]);
+    });
+  } else if (m.type === 'pick') {
+    const good = m.it.filter(x => x[1]).length; left = good;
+    const its = shuffle(m.it.map((x, k) => [...x, k]), i * 11 + 5);
+    g.innerHTML = `<div class="stage"><div class="panel"><h3>Les propositions</h3><div class="items">${its.map(([n, , , k]) => `<button class="it txt" data-k="${k}"><b>${esc(n)}</b><small></small></button>`).join('')}</div></div>
+      <div class="panel"><div class="label">${m.it.filter(x => x[1]).map((x, k) => `<div class="row" id="r${k}">………………………</div>`).join('')}</div></div></div>`;
+    g.querySelectorAll('.it').forEach(b => b.onclick = () => {
+      const it = m.it[+b.dataset.k]; if (b.classList.contains('hit')) return;
+      if (it[1]) { b.classList.add('hit'); b.querySelector('small').textContent = it[2]; left--; const r = $('r' + m.it.filter(x => x[1]).indexOf(it)); r.textContent = it[0]; r.classList.add('f'); say('Oui ! ' + it[2] + '.', 'good'); if (!left) done(); }
+      else bad(b, it[2]);
+    });
+  } else if (m.type === 'order') {
+    let nx = 0; left = m.it.length;
+    const its = shuffle(m.it.map((x, k) => [...x, k]), i * 13 + 1);
+    g.innerHTML = `<div class="stage"><div class="panel"><h3>Les étapes, en vrac</h3><div class="items">${its.map(([n, , k]) => `<button class="it txt" data-k="${k}"><b>${esc(n)}</b></button>`).join('')}</div></div>
+      <div class="panel"><h3>L'usine de potabilisation</h3><div class="pipe">${m.it.map((x, k) => `<div class="st" id="st${k}"><span>${k + 1}</span><b>?</b></div>`).join('')}</div></div></div>`;
+    g.querySelectorAll('.it').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, it = m.it[k];
+      if (k === nx) { const s = $('st' + k); s.classList.add('f'); s.querySelector('b').textContent = it[0]; s.title = it[1]; b.classList.add('gone'); nx++; left--; say(`${k + 1}. ${it[0]} : ${it[1]}`, 'good'); if (!left) done(); }
+      else bad(b, `Pas encore ! L'étape ${nx + 1} vient avant « ${it[0]} ». Indice : ${m.it[nx][1]}`);
+    });
+  } else {
+    let qi = 0; left = m.q.length;
+    const show = () => {
+      const [qq, opts, ok, ex] = m.q[qi];
+      g.innerHTML = `<div class="stage"><div class="panel"><h3>Question ${qi + 1} / ${m.q.length}</h3><div class="calc"><div class="th"><canvas data-s="coulage"></canvas></div><p class="f">${esc(qq)}</p><p class="frm">T° eau = TB − T° farine − T° ambiance</p></div></div>
+        <div class="panel"><h3>Ta réponse</h3><div class="items">${opts.map((o, k) => `<button class="it txt big" data-k="${k}"><b>${esc(o)}</b></button>`).join('')}</div></div></div>`;
+      paintAll(g);
+      g.querySelectorAll('.it').forEach(b => b.onclick = () => {
+        if (+b.dataset.k === ok) { b.classList.add('hit'); say('Exact ! ' + ex, 'good'); left--; g.querySelectorAll('.it').forEach(x => x.disabled = true);
+          setTimeout(() => { if (left) { qi++; show(); } else done(); }, 1400); }
+        else bad(b, 'Recalcule : on soustrait la farine ET l\'ambiance à la température de base.');
+      });
+    };
+    show();
+  }
+}
+function stars(e) { return e <= 1 ? 3 : e <= 3 ? 2 : 1; }
+function done() { errs[lv] = err; const st = stars(err); say(`Mission réussie ! ${'★'.repeat(st)}${'☆'.repeat(3 - st)}  ${err === 0 ? 'Sans aucune erreur.' : err + ' erreur' + (err > 1 ? 's' : '') + '.'}`, 'good'); const n = $('next'); n.textContent = lv === L.length - 1 ? 'Voir mon résultat' : 'Mission suivante'; n.classList.add('show'); n.focus(); }
+function finish() {
+  dots(); const tot = errs.reduce((a, b) => a + (b || 0), 0), st = L.reduce((a, _, i) => a + stars(errs[i] || 0), 0);
+  $('ttl').textContent = 'Résultat'; $('ask').textContent = ''; $('score').textContent = tot + (tot > 1 ? ' erreurs' : ' erreur');
+  const weak = L.map((l, i) => [l.t, errs[i] || 0]).filter(x => x[1] > 1);
+  $('game').innerHTML = `<div class="end panel"><canvas data-s="glacons" style="width:200px;aspect-ratio:4/3"></canvas><h2>${st >= 18 ? 'L\'eau n\'a plus de secret pour toi !' : st >= 14 ? 'Presque parfait !' : 'Encore un peu d\'entraînement'}</h2><div class="stars">${st} / ${L.length * 3} ★</div>
+    <div class="recap">${L.map((l, i) => `<div><b>${i + 1}. ${esc(l.t)}</b><br>${'★'.repeat(stars(errs[i] || 0))} · ${errs[i] || 0} erreur${(errs[i] || 0) > 1 ? 's' : ''}</div>`).join('')}</div>
+    <p>${weak.length ? 'À revoir dans le cours : ' + weak.map(w => esc(w[0])).join(', ') + '.' : 'Tout est maîtrisé, bravo !'}</p><button class="next show" id="again">Rejouer</button></div>`;
+  paintAll($('game')); say(weak.length ? 'Relis les parties où tu as hésité, puis rejoue !' : 'Excellent travail, rien à revoir !', 'good');
+  $('again').onclick = () => { errs = []; load(0); };
+}
+$('next').onclick = () => load(lv + 1);
+document.fonts.ready.then(() => load(0));
+}
+
+</script>
+</body>
+</html>
