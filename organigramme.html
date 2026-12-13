@@ -143,6 +143,7 @@ const PH=[
   {k:'cui',g:'a',n:'Cuisson',c:'#b3261e',d:'Enfourner, surveiller la cuisson, défourner.'},
   {k:'fin',g:'a',n:'Finition, décor',c:'#8d2f5e',d:'Garnir, glacer, décorer, mettre en valeur les produits.'},
   {k:'net',g:'a',n:'Nettoyage, rangement',c:'#3d4451',d:'Nettoyer et ranger son poste et le matériel.'},
+  {k:'aut',g:'p',n:'Autolyse',c:'#d8c59a',d:'Repos du mélange farine + eau, avant d’ajouter le sel et la levure puis de pétrir : la farine s’hydrate et le réseau de gluten commence à se former.'},
   {k:'poi',g:'p',n:'Pointage à T° ambiante',c:'#e3b505',d:'Première fermentation de la pâte en masse, à température ambiante.'},
   {k:'pfr',g:'p',n:'Pointage au froid',c:'#8fd3ea',d:'Fermentation en masse ralentie par le froid (bac au réfrigérateur).'},
   {k:'det',g:'p',n:'Détente',c:'#c9b3f0',d:'Repos des pâtons entre la division et le façonnage : le gluten se relâche.'},
@@ -307,7 +308,7 @@ document.getElementById('copy').addEventListener('click',()=>{
   try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Copié ! Colle-le dans ton post Padlet.'},fail)}catch(e){fail()}
 });
 
-const CODE={mep:'PS',mpl:'MP',pet:'PE',poi:'PA',rab:'RA',pfr:'PF',div:'DI',det:'DE',ens:'EB',tou:'TO',fac:'FA',app:'AP',fro:'PC',cui:'CU',res:'RE',net:'NE',fin:'FI'};
+const CODE={mep:'PS',mpl:'MP',pet:'PE',poi:'PA',rab:'RA',pfr:'PF',div:'DI',det:'DE',ens:'EB',tou:'TO',fac:'FA',app:'AP',fro:'PC',cui:'CU',res:'RE',net:'NE',fin:'FI',aut:'AU'};
 const DARK=new Set(['pet','rab','div','ens','tou','cui','res','net','fin']);
 function fit(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
 async function makeCanvas(){
