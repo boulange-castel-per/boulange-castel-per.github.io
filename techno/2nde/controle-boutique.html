@@ -151,6 +151,7 @@ input.f:focus{outline:none;border-color:var(--cu)}
 </div></div>
 
 <script src="../../assets/dessins.js"></script>
+<script src="../../assets/envoi.js"></script>
 <script>// ===== Données du jeu « Contrôle en boutique » (S1.2 + S1.8.3) =====
 const MOTIFS = [
   { g: 'Affichage en boutique (S1.2)', items: [
@@ -671,6 +672,9 @@ function pv() {
    <div class="sign"><span>Signature du contrôleur</span><span>Visa du professeur</span></div>
   </div>
   <div class="pvact"><button class="btn cu" onclick="window.print()">Imprimer ou enregistrer en PDF</button><button class="btn ghost" id="again">Recommencer le contrôle</button></div>`;
+  const L = (t, arr, f) => arr.length ? t + ' :\n' + arr.map(f).join('\n') : t + ' : aucun';
+  envoiBloc(S, { nom: $('#nom').value.trim(), jeu: 'Contrôle en boutique', classe: '2nde', resultat: `${String(n20).replace('.', ',')} / 20 · ${juste.length + motifFaux.length} non-conformités relevées sur ${nc}`,
+    detail: [L('Motif erroné', motifFaux, i => '- ' + i.nom), L('Non détectées', manque, i => '- ' + i.nom), L('Relevés injustifiés', tort, i => '- ' + i.nom)].join('\n\n') }, S.querySelector('.pvact'));
   $('#again').onclick = () => { for (const k in ST) delete ST[k]; zi = 0; showZone(); };
   window.scrollTo(0, 0);
 }
