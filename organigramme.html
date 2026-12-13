@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="assets/acces.js" data-classe="1re"></script>
+<script src="assets/acces.js?v=1" data-classe="1re"></script>
 <title>Organigramme TP 1re</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -344,6 +344,7 @@ renderPal();renderHead();renderBody();
 if(VUE){const v=document.getElementById('vue');v.style.display='block';v.textContent='Organigramme reçu de '+(S.meta.nom||'(sans nom)')+' : consultation. Tes modifications ici ne sont pas enregistrées.';document.getElementById('send').style.display='none';document.title='Organigramme de '+(S.meta.nom||'élève')}
 document.getElementById('send').addEventListener('click',()=>{
   const msg=document.getElementById('sendmsg'),nom=(S.meta.nom||'').trim();
+  if(typeof envoiDirect!=='function'){msg.style.color='#b3261e';msg.textContent='Recharge la page puis réessaie.';return}
   if(nom.split(/\s+/).length<2){msg.style.color='#b3261e';msg.textContent='Écris ton prénom et ton nom en haut de la page avant d\u2019envoyer.';const n=document.getElementById('m-nom');n.focus();n.scrollIntoView({block:'center'});return}
   const filled=S.rows.filter(r=>Object.keys(r.c).length).length;
   if(!filled){msg.style.color='#b3261e';msg.textContent='Ton organigramme est vide : remplis-le avant de l\u2019envoyer.';return}
@@ -354,6 +355,6 @@ document.getElementById('send').addEventListener('click',()=>{
 });
 }
 </script>
-<script src="assets/envoi.js"></script>
+<script src="assets/envoi.js?v=2"></script>
 </body>
 </html>
