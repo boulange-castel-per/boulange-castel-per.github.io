@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôle en boutique · Seconde</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap">
+<style>
+:root{--bg:#F3F1EE;--ink:#1C1F22;--soft:#5E636A;--line:#DCD8D2;--card:#fff;--slate:#23282D;--cu:#B8743A;--ok:#2F6B4F;--ko:#A1362A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.top{background:var(--slate);color:#EDEAE5}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top a{color:#B9B5AE;text-decoration:none;font-size:14px}.top a:hover{color:var(--cu)}
+.top h1{margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px;flex:1}
+.stat{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B9B5AE}.stat b{color:#F1E9DC;font-size:15px;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+.kicker{color:var(--cu);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+h2.serif{font-size:36px;margin:6px 0 8px;line-height:1.1}
+.lead{color:var(--soft);max-width:760px;margin:0 0 6px}
+.note{display:inline-block;font-size:14px;color:#6A5440;background:#F1E6D8;border-left:3px solid var(--cu);padding:6px 12px;margin:6px 0 16px}
+.btn{font:700 14px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:3px;padding:13px 22px;cursor:pointer;background:var(--slate);color:#fff}
+.btn:hover{background:#383F46}.btn:disabled{background:#B8B4AD;cursor:not-allowed}
+.btn.cu{background:var(--cu)}.btn.cu:hover{background:#9E612E}
+.btn.ghost{background:transparent;color:var(--slate);border:1.5px solid var(--slate)}
+/* intro */
+.brief{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start;margin-top:10px}
+.panel{background:#fff;border-top:3px solid var(--cu);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);padding:26px 28px;border-radius:4px}
+.panel h3{margin:0 0 10px;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}
+.panel ol,.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.bareme{width:100%;border-collapse:collapse;font-size:15px}.bareme td{padding:8px 0;border-bottom:1px solid var(--line)}.bareme td:last-child{text-align:right;font-weight:700}
+label.f{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+input.f{font:16px 'DM Sans',sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:3px;width:100%;background:#fff}
+input.f:focus{outline:none;border-color:var(--cu)}
+/* zone */
+.zonehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.steps{display:flex;gap:6px}.steps span{width:34px;height:4px;background:var(--line)}.steps span.done{background:var(--cu)}.steps span.cur{background:var(--slate)}
+.stage{position:relative;width:100%;aspect-ratio:2/1;background:#222;border-radius:4px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.spot{position:absolute;border:0;background:transparent;cursor:pointer;padding:0;border-radius:4px}
+.spot:hover,.spot:focus-visible{outline:2px solid rgba(232,170,110,.95);outline-offset:2px;background:rgba(184,116,58,.08)}
+.spot .num{position:absolute;top:-11px;right:-11px;width:24px;height:24px;border-radius:50%;background:var(--slate);color:#fff;font:700 12px 'DM Sans';display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.spot.ok .num{background:var(--ok)}.spot.ko .num{background:var(--ko)}
+.dossier{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 14px;cursor:pointer;text-align:left;font:15px 'DM Sans',sans-serif;color:var(--ink)}
+.row:hover{border-color:var(--cu)}
+.row .n{width:24px;height:24px;flex:none;border-radius:50%;background:var(--slate);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.row .s{margin-left:auto;white-space:nowrap;flex:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.row.ok .n{background:var(--ok)}.row.ko .n{background:var(--ko)}
+.row.ok .s{color:var(--ok)}.row.ko .s{color:var(--ko)}
+.zonefoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+/* examen */
+.veil{position:fixed;inset:0;background:rgba(20,22,25,.6);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:10}
+.veil.on{display:flex}
+.modal{background:var(--bg);width:min(980px,100%);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.mhead{background:var(--slate);color:#F1E9DC;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mhead h3{margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:24px}
+.x{background:none;border:0;color:#B9B5AE;font-size:26px;cursor:pointer;line-height:1}
+.mbody{padding:22px 24px}
+.cols{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}
+.cap{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.etiq{background:#FBFAF6;border:1px solid #DED8CC;border-top:3px solid var(--cu);padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.etiq .nm{font-family:'DM Serif Display',serif;font-size:24px;line-height:1.15}
+.etiq .px{font-weight:700;color:#8A4B1C;font-size:20px;margin-top:6px}
+.etiq .px.miss{color:#9A958C;font-weight:500;font-size:15px;font-style:italic}
+.etiq .al{margin-top:10px;font-size:14px;color:var(--soft)}
+.chalkb{background:linear-gradient(135deg,#2E3336,#1F2326);border:8px solid #6E4B2E;padding:18px 20px;color:#F5F2EB;font:600 30px 'Caveat',cursive}
+.chalkb small{display:block;font:600 24px 'Caveat',cursive;color:#E7E2D8}
+.enseigne{background:var(--slate);color:#F1E9DC;padding:16px;text-align:center;outline:2px solid var(--cu);outline-offset:-8px}
+.enseigne .a{font-family:'DM Serif Display',serif;font-size:26px}.enseigne .b{color:#D49A5E;font-weight:700;letter-spacing:.12em;font-size:14px;margin-top:4px}
+.fiche{background:#fff;border:1px solid var(--line)}
+.fiche .fh{background:#EDE9E2;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5C4630}
+.fiche table{width:100%;border-collapse:collapse;font-size:15px}
+.fiche td{padding:10px 14px;border-top:1px solid #EEEAE3;vertical-align:top}
+.fiche td:first-child{width:36%;color:var(--soft);font-weight:500}
+.verdict{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap}
+.vb{flex:1;min-width:200px;background:#fff;border:1.5px solid var(--line);border-radius:3px;padding:14px;font:700 15px 'DM Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.vb:hover{border-color:var(--slate)}.vb.sel{border-color:var(--slate);background:var(--slate);color:#fff}
+.motifs{margin-top:16px;display:none}.motifs.on{display:block}
+.mg{margin-top:12px}.mg .t{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cu);margin-bottom:6px}
+.mo{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:3px;cursor:pointer;font-size:15px}
+.mo:hover{background:#fff}.mo input{margin-top:4px;accent-color:var(--slate)}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.fb{margin-top:18px;padding:16px 18px;border-left:4px solid var(--ok);background:#fff;display:none}
+.fb.on{display:block}.fb.bad{border-color:var(--ko)}
+.fb .h{font-weight:700;font-size:17px}.fb .ref{margin-top:8px;font-size:13px;color:var(--soft);letter-spacing:.04em}
+/* PV */
+.pv{background:#fff;max-width:880px;margin:10px auto 0;padding:44px 52px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);border-top:6px solid var(--slate)}
+.pv .hd{display:flex;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:16px;flex-wrap:wrap}
+.pv h2{margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:32px}
+.pv .meta{font-size:14px;color:var(--soft);text-align:right}
+.pv dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:18px 0;font-size:15px}.pv dt{color:var(--soft)}.pv dd{margin:0;font-weight:500}
+.pv h4{margin:26px 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
+.pv ol{margin:0;padding-left:22px}.pv li{margin:6px 0}
+.pv li small{display:block;color:var(--soft)}
+.note20{display:flex;align-items:center;gap:22px;margin-top:22px;padding:18px 22px;background:var(--bg);border-left:4px solid var(--cu)}
+.note20 .big{font-family:'DM Serif Display',serif;font-size:52px;line-height:1}
+.sign{display:flex;justify-content:space-between;margin-top:34px;font-size:14px;color:var(--soft)}
+.pvact{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.empty{color:var(--soft);font-style:italic}
+@media (max-width:760px){.brief,.cols{grid-template-columns:1fr}.pv{padding:26px 20px}.pv dl{grid-template-columns:1fr}.pv .meta{text-align:left}h2.serif{font-size:28px}}
+@media print{.top,.pvact,#zone,#intro{display:none!important}body{background:#fff}.pv{box-shadow:none;margin:0;max-width:none}}
+</style></head>
+<body>
+<div class="top"><div class="in"><a href="./">← Seconde</a><h1>Contrôle en boutique</h1><div class="stat">Zone <b id="sZone">–</b></div><div class="stat">Éléments examinés <b id="sDone">0</b> / <b id="sTot">0</b></div></div></div>
+
+<section id="intro" class="wrap">
+  <div class="kicker">S1.2 · S1.8.3 · Mise en situation</div>
+  <h2 class="serif">Tu es contrôleur, la DGCCRF t'envoie en boutique</h2>
+  <p class="lead">La boulangerie « Au Fournil des Ducs » (établissement fictif) a fait l'objet de plaintes de clients. Ta mission : inspecter la boutique zone par zone, comparer ce qui est affiché avec ce qui est réellement fabriqué, et relever chaque non-conformité en la justifiant.</p>
+  <div class="brief">
+    <div class="panel"><h3>Comment se déroule le contrôle</h3>
+      <ol>
+        <li>Tu visites <b>5 zones</b> : vitrine des pains, viennoiseries, snacking, façade, fournil.</li>
+        <li>Dans chaque zone, clique sur une étiquette ou un document pour l'<b>examiner</b> : tu vois ce qu'il y a d'écrit et la fiche du produit.</li>
+        <li>Décide : <b>conforme</b> ou <b>non conforme</b>. Si c'est non conforme, choisis le <b>motif</b> exact.</li>
+        <li>À la fin, ton <b>procès-verbal</b> est rédigé automatiquement. Tu peux l'imprimer ou l'enregistrer en PDF.</li>
+      </ol>
+      <p style="margin:14px 0 0;color:var(--soft);font-size:15px">Attention : tout n'est pas en infraction. Accuser un produit conforme, c'est un relevé injustifié que le commerçant pourra contester.</p>
+    </div>
+    <div class="panel"><h3>Barème</h3>
+      <table class="bareme"><tr><td>Bon verdict (conforme / non conforme)</td><td>2 pts</td></tr><tr><td>Bon motif pour une non-conformité</td><td>+ 2 pts</td></tr><tr><td>Relevé injustifié</td><td>0 pt</td></tr></table>
+      <label class="f" for="nom">Nom du contrôleur (ton nom)</label>
+      <input class="f" id="nom" autocomplete="off" placeholder="Prénom NOM">
+      <div style="margin-top:20px"><button class="btn cu" id="go">Commencer le contrôle</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="zone" class="wrap" hidden>
+  <div class="zonehead"><div><div class="kicker" id="zK"></div><h2 class="serif" id="zT"></h2></div><div class="steps" id="steps"></div></div>
+  <p class="lead" id="zI"></p><div class="note" id="zN"></div>
+  <div class="stage" id="stage"><canvas id="cv" width="2400" height="1200"></canvas></div>
+  <div class="dossier" id="dossier"></div>
+  <div class="zonefoot"><span id="zLeft"></span><button class="btn" id="next" disabled>Zone suivante</button></div>
+</section>
+
+<section id="pvsec" class="wrap" hidden></section>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true"><div class="modal">
+  <div class="mhead"><h3 id="mT"></h3><button class="x" id="mX" aria-label="Fermer">×</button></div>
+  <div class="mbody">
+    <div class="cols" id="mCols"></div>
+    <div class="verdict" id="mV">
+      <div class="cap">Ton verdict</div>
+      <div class="vbtns"><button class="vb" data-v="ok">Conforme</button><button class="vb" data-v="ko">Non conforme</button></div>
+      <div class="motifs" id="mM"><div class="cap" style="margin-top:6px">Motif de la non-conformité</div><div id="mList"></div></div>
+      <div class="mfoot"><button class="btn" id="mGo" disabled>Valider</button></div>
+    </div>
+    <div class="fb" id="mF"><div class="h" id="mFh"></div><div id="mFt" style="margin-top:6px"></div><div class="ref" id="mFr"></div><div class="mfoot"><button class="btn" id="mClose">Continuer</button></div></div>
+  </div>
+</div></div>
+
+<script src="../../assets/dessins.js"></script>
+<script>// ===== Données du jeu « Contrôle en boutique » (S1.2 + S1.8.3) =====
+const MOTIFS = [
+  { g: 'Affichage en boutique (S1.2)', items: [
+    ['denom', 'Dénomination de vente absente ou imprécise'],
+    ['prix', 'Prix de vente TTC absent ou ambigu'],
+    ['allerg', 'Allergènes non identifiables par le client'],
+    ['origine', 'Origine de la viande, du poisson ou des œufs non indiquée'],
+  ]},
+  { g: 'Appellations selon la farine (S1.8.3)', items: [
+    ['seigle', 'Pain de seigle : moins de 65 % de farine de seigle'],
+    ['meteil', 'Pain de méteil : blé et seigle pas à parts égales'],
+    ['complet', 'Pain complet : la farine n\'est pas une farine complète (T150)'],
+    ['campagne', 'Pain de campagne : pas assez de seigle'],
+  ]},
+  { g: 'Tradition et levain (S1.8.3)', items: [
+    ['additif', 'Tradition : présence d\'un additif'],
+    ['surgel', 'Tradition : pâton surgelé avant la vente'],
+    ['adjuvant', 'Tradition : adjuvant au-delà de la dose maximale'],
+    ['feve', 'Tradition : la farine de fève est interdite'],
+    ['levain', 'Pain au levain : un des 3 critères n\'est pas respecté'],
+  ]},
+  { g: 'Viennoiserie et labels', items: [
+    ['beurre', 'Pur beurre : présence d\'une autre matière grasse'],
+    ['beurreqte', 'Pur beurre : pas assez de beurre dans la recette'],
+    ['bio', 'Bio : moins de 95 % d\'ingrédients bio ou démarches non faites'],
+    ['artisan', 'Artisan boulanger : conditions du titre non remplies'],
+  ]},
+];
+const MOTIF_TXT = {}; MOTIFS.forEach(g => g.items.forEach(([k, t]) => MOTIF_TXT[k] = t));
+
+// ok:true = conforme ; sinon motif attendu
+const ZONES = [
+ { id: 'pains', titre: 'La vitrine des pains', intro: 'Six pains sont présentés derrière la vitrine. Compare chaque étiquette avec la fiche produit remise par le boulanger.',
+   note: 'Un tableau récapitulatif des allergènes est affiché à l\'entrée : il couvre tous les pains de cette vitrine.',
+   items: [
+  { id: 'trad', nom: 'Baguette de tradition française', prix: '1,30 € la pièce', alg: '',
+    fiche: [['Ingrédients', 'Farine de blé T65, eau, sel, levure, farine de fève (1,5 % du poids de farine)'], ['Fabrication', 'Pointage 2 h en bac, façonnage à la main, cuite le jour même'], ['Surgélation', 'Jamais']],
+    ok: true, exp: 'Conforme. La farine de fève est un adjuvant autorisé jusqu\'à 2 % : 1,5 % respecte la limite. Aucun additif, pâton jamais surgelé.', ref: 'S1.8.3 · Décret 93-1074, art. 2' },
+  { id: 'seigle', nom: 'Pain de seigle', prix: '4,20 € la pièce', alg: '',
+    fiche: [['Farines', 'Farine de seigle T130 : 40 % · farine de blé T80 : 60 %'], ['Autres ingrédients', 'Eau, sel, levain']],
+    motif: 'seigle', exp: 'Non conforme. « Pain DE seigle » exige au moins 65 % de farine de seigle. Avec 40 %, le seigle est secondaire : le pain doit s\'appeler « pain AU seigle ».', ref: 'S1.8.3 · Appellations selon la farine' },
+  { id: 'meteil', nom: 'Pain de méteil', prix: '3,90 € la pièce', alg: '',
+    fiche: [['Farines', 'Farine de blé T80 : 70 % · farine de seigle T130 : 30 %'], ['Autres ingrédients', 'Eau, sel, levain, levure']],
+    motif: 'meteil', exp: 'Non conforme. Le méteil est un mélange de blé et de seigle à proportion égale (50/50). Ici 70/30.', ref: 'S1.8.3 · Appellations selon la farine' },
+  { id: 'campagne', nom: 'Pain de campagne', prix: '3,20 € la pièce', alg: '',
+    fiche: [['Farines', 'Farine de blé T80 : 85 % · farine de seigle : 15 %'], ['Autres ingrédients', 'Eau, sel, levain, levure']],
+    ok: true, exp: 'Conforme. Le pain de campagne n\'a pas de seuil légal strict : c\'est un usage traditionnel, le mélange de farines est libre.', ref: 'S1.8.3 · Appellations selon la farine' },
+  { id: 'complet', nom: 'Pain complet', prix: '3,50 € la pièce', alg: '',
+    fiche: [['Farine', 'Farine de blé T65, à laquelle on ajoute 10 % de son'], ['Autres ingrédients', 'Eau, sel, levure']],
+    motif: 'complet', exp: 'Non conforme. Le pain complet se fait avec une farine complète (T150, grain entier moulu). Ajouter du son à une T65 n\'en fait pas une farine complète.', ref: 'S1.8.3 · Appellations selon la farine' },
+  { id: 'levain', nom: 'Pain au levain', prix: '', alg: '',
+    fiche: [['Analyses du laboratoire', 'pH 4,1 · acide acétique 1 050 ppm'], ['Levure boulangère', '0,1 % du poids de farine'], ['Étiquette', 'Le prix n\'apparaît ni sur l\'étiquette ni ailleurs en vitrine']],
+    motif: 'prix', exp: 'Non conforme, mais pas pour l\'appellation : les 3 critères du levain sont respectés (pH ≤ 4,3, ≥ 900 ppm, levure ≤ 0,2 %). Le problème est l\'affichage : le prix TTC doit être visible et lisible.', ref: 'S1.2 · Obligations d\'affichage ②' },
+ ]},
+ { id: 'vienn', titre: 'La vitrine des viennoiseries', intro: 'Quatre viennoiseries sont exposées sur le comptoir. Attention aux mentions qui engagent le boulanger.',
+   note: 'Ici, il n\'y a pas de tableau des allergènes : chaque produit doit avoir les siens sur son étiquette.',
+   items: [
+  { id: 'croissant', nom: 'Croissant pur beurre', prix: '1,20 € la pièce', alg: 'Gluten, lait, œufs',
+    fiche: [['Matière grasse', 'Beurre frais uniquement (pâte et tourage)'], ['Quantité', 'Beurre : 18 % du poids de pâte (recette plus légère que la moyenne)']],
+    ok: true, exp: 'Conforme. « Pur beurre » ne concerne que la NATURE de la matière grasse, pas sa quantité : il n\'y a pas de minimum. Ici seul du beurre est utilisé.', ref: 'S1.8.3 · Mention « pur beurre »' },
+  { id: 'pac', nom: 'Pain au chocolat pur beurre', prix: '1,40 € la pièce', alg: 'Gluten, lait, œufs, soja',
+    fiche: [['Détrempe', 'Farine, eau, lait, sucre, sel, levure, beurre'], ['Tourage', 'Margarine de feuilletage, « plus facile à travailler l\'été »']],
+    motif: 'beurre', exp: 'Non conforme. « Pur beurre » interdit toute autre matière grasse : la margarine de tourage rend la mention trompeuse.', ref: 'S1.8.3 · Mention « pur beurre »' },
+  { id: 'brioche', nom: 'Brioche à tête', prix: '0,90 € la pièce', alg: null,
+    fiche: [['Ingrédients', 'Farine de blé, œufs, beurre, sucre, lait, sel, levure'], ['Allergènes', 'Indiqués nulle part : ni étiquette, ni tableau, ni classeur en caisse']],
+    motif: 'allerg', exp: 'Non conforme. La brioche contient du gluten, des œufs et du lait : ces allergènes doivent être clairement identifiables (étiquette, tableau, classeur ou écran).', ref: 'S1.2 · Obligations d\'affichage ③' },
+  { id: 'chausson', nom: 'Chausson aux pommes', prix: '1,60 € la pièce', alg: 'Gluten, lait, œufs (dorure)',
+    fiche: [['Pâte', 'Feuilletage : beurre et margarine'], ['Garniture', 'Compote de pommes maison']],
+    ok: true, exp: 'Conforme. Il y a de la margarine, mais l\'étiquette ne dit pas « pur beurre » : aucune mention trompeuse. Dénomination, prix et allergènes sont affichés.', ref: 'S1.2 · Obligations d\'affichage' },
+ ]},
+ { id: 'snack', titre: 'Le comptoir snacking', intro: 'Le rayon réfrigéré propose les produits salés du midi. Vérifie l\'information donnée au client.',
+   note: 'Les étiquettes du rayon réfrigéré sont la seule information disponible pour le client.',
+   items: [
+  { id: 'jambon', nom: 'Sandwich jambon-beurre', prix: '4,50 € la pièce', alg: 'Gluten, lait',
+    fiche: [['Composition', 'Baguette, beurre doux, jambon cuit supérieur'], ['Jambon', 'Origine non indiquée (bon de livraison : « origine UE »)']],
+    motif: 'origine', exp: 'Non conforme. L\'origine de la viande utilisée comme ingrédient doit être indiquée au client.', ref: 'S1.2 · Obligations d\'affichage ④' },
+  { id: 'quiche', nom: 'Quiche lorraine', prix: '3,80 € la part', alg: 'Gluten, œufs, lait', orig: 'Lardons et œufs : origine France',
+    fiche: [['Composition', 'Pâte brisée, lardons, œufs, crème, lait, muscade'], ['Origines', 'Indiquées sur l\'étiquette']],
+    ok: true, exp: 'Conforme. Dénomination précise, prix à la part, allergènes et origine des lardons et des œufs : tout y est.', ref: 'S1.2 · Obligations d\'affichage' },
+  { id: 'feuillete', nom: 'Feuilleté', prix: '2,90 € la pièce', alg: 'Gluten, lait',
+    fiche: [['Ce que c\'est', 'Feuilleté au fromage (emmental)'], ['Étiquette', 'Ne dit pas ce que contient le feuilleté']],
+    motif: 'denom', exp: 'Non conforme. « Feuilleté » ne permet pas au client de savoir ce qu\'il achète : la dénomination de vente doit être exacte et précise (« Feuilleté au fromage »).', ref: 'S1.2 · Obligations d\'affichage ①' },
+ ]},
+ { id: 'facade', titre: 'La façade et l\'ardoise', intro: 'Avant d\'entrer, le contrôleur regarde l\'enseigne et l\'ardoise posée sur le trottoir. Tu as interrogé le gérant.',
+   note: 'Les renseignements ont été recueillis auprès du gérant et vérifiés sur ses documents.',
+   items: [
+  { id: 'artisan', nom: 'Enseigne « Artisan boulanger »', prix: null, alg: null, kind: 'doc',
+    fiche: [['Gérant', 'N\'a ni diplôme ni expérience dans le métier : il a repris la boutique l\'an dernier'], ['Fabrication', 'Assurée par deux salariés, sur place']],
+    motif: 'artisan', exp: 'Non conforme. Le titre d\'artisan boulanger est protégé : il exige une qualification du chef d\'entreprise (CAP ou expérience professionnelle), l\'inscription au Répertoire des Métiers et la fabrication sur place.', ref: 'S1.2 · Labels et signes de qualité' },
+  { id: 'bio1', nom: 'Ardoise : « Pain bio »', prix: '5,90 €', alg: null, kind: 'doc',
+    fiche: [['Composition', 'Farines bio. Part des ingrédients bio : 88 %'], ['Démarches', 'Certifié par un organisme agréé, déclaré à l\'Agence Bio, comptabilité-matière tenue']],
+    motif: 'bio', exp: 'Non conforme. Les démarches sont faites, mais il faut au moins 95 % d\'ingrédients d\'origine biologique. 88 %, c\'est insuffisant.', ref: 'S1.8.3 · Pain biologique' },
+  { id: 'bio2', nom: 'Ardoise : « Pain aux graines bio »', prix: '6,40 €', alg: null, kind: 'doc',
+    fiche: [['Composition', 'Part des ingrédients bio : 96 %. Graines de sésame non bio'], ['Démarches', 'Certifié par un organisme agréé, déclaré à l\'Agence Bio, comptabilité-matière tenue']],
+    ok: true, exp: 'Conforme. 96 % d\'ingrédients bio, c\'est au-dessus des 95 %. Les graines non bio font partie des 5 % tolérés. Les 3 démarches sont faites.', ref: 'S1.8.3 · Pain biologique' },
+ ]},
+ { id: 'fournil', titre: 'Le fournil', intro: 'Dernière étape : les fiches de fabrication affichées au fournil. Ce que l\'étiquette ne montre pas se trouve ici.',
+   note: 'Ces fiches sont celles utilisées par l\'équipe pour la production du jour.',
+   items: [
+  { id: 'batard', nom: 'Bâtard de tradition', prix: null, alg: null, kind: 'doc',
+    fiche: [['Ingrédients', 'Farine de blé, eau, sel, levain'], ['Planning', 'Pâtons façonnés le lundi, stockés au surgélateur à −18 °C, cuits le mercredi matin']],
+    motif: 'surgel', exp: 'Non conforme. Le pâton d\'un pain de tradition ne doit jamais être surgelé avant la vente. (La pousse lente au froid positif, elle, est permise.)', ref: 'S1.8.3 · Décret 93-1074, art. 2' },
+  { id: 'gros', nom: 'Pain au levain (grosse pièce)', prix: null, alg: null, kind: 'doc',
+    fiche: [['Analyses', 'pH 4,2 · acide acétique 950 ppm'], ['Levure boulangère', '0,5 % du poids de farine « pour sécuriser la pousse »']],
+    motif: 'levain', exp: 'Non conforme. pH et acide acétique sont bons, mais la levure est limitée à 0,2 % du poids de farine. À 0,5 %, la mention « au levain » est interdite.', ref: 'S1.8.3 · Pain au levain' },
+  { id: 'trad11', nom: 'Baguette de tradition, fournée de 11 h', prix: null, alg: null, kind: 'doc',
+    fiche: [['Ingrédients', 'Farine de blé, eau, sel, levure'], ['Ajout', 'Améliorant de panification à l\'acide ascorbique (E300), « pour plus de volume »']],
+    motif: 'additif', exp: 'Non conforme. Le pain de tradition est la seule appellation qui interdit TOUT additif. L\'acide ascorbique (E300) en est un.', ref: 'S1.8.3 · Décret 93-1074, art. 2' },
+  { id: 'epi', nom: 'Épi de tradition', prix: null, alg: null, kind: 'doc',
+    fiche: [['Ingrédients', 'Farine de blé, eau, sel, levure'], ['Adjuvant', 'Farine de soja : 0,8 % du poids de farine']],
+    motif: 'adjuvant', exp: 'Non conforme. La farine de soja est autorisée, mais au maximum 0,5 % (fève 2 %, malt 0,3 %).', ref: 'S1.8.3 · Décret 93-1074, art. 2' },
+  { id: 'ficelle', nom: 'Ficelle de tradition', prix: null, alg: null, kind: 'doc',
+    fiche: [['Ingrédients', 'Farine de blé, eau, sel, levain'], ['Adjuvants', 'Gluten sec, amylase fongique, farine de malt 0,2 %'], ['Surgélation', 'Jamais']],
+    ok: true, exp: 'Conforme. Gluten sec et amylase fongique sont autorisés, et le malt reste sous 0,3 %. Ce sont des adjuvants, pas des additifs.', ref: 'S1.8.3 · Décret 93-1074, art. 2' },
+ ]},
+];
+</script>
+<script>// ===== Scènes dessinées (canvas 1200 x 600) =====
+const CW = 1200, CH = 600;
+const SANS = '"DM Sans", system-ui, sans-serif', SERIF = '"DM Serif Display", Georgia, serif';
+function tx(s, x, y, size, o = {}) {
+  ctx.save(); ctx.font = `${o.w || 500} ${size}px ${o.f || SANS}`; ctx.fillStyle = o.c || '#1C1F22';
+  ctx.textAlign = o.a || 'center'; ctx.textBaseline = o.b || 'middle'; ctx.fillText(s, x, y); ctx.restore();
+}
+function wrapLines(s, maxW, size, font) {
+  ctx.save(); ctx.font = `600 ${size}px ${font || SANS}`;
+  const words = s.split(' '); const out = []; let cur = '';
+  words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; });
+  if (cur) out.push(cur); ctx.restore(); return out;
+}
+// étiquette sur pique
+function tag(x, y, nom, prix, w = 150, clip = false) {
+  const lines = wrapLines(nom, w - 20, 15);
+  const h = 22 + lines.length * 18 + (prix ? 22 : 4);
+  ctx.save();
+  if (!clip) { ctx.strokeStyle = '#8E9399'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + h - 6); ctx.lineTo(x, y + h + 30); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(0,0,0,0.18)'; rr(x - w / 2 + 3, y + 4, w, h, 4); ctx.fill();
+  ctx.fillStyle = '#FBFAF6'; rr(x - w / 2, y, w, h, 4); ctx.fill();
+  ctx.strokeStyle = '#B8743A'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x - w / 2 + 12, y + 8); ctx.lineTo(x + w / 2 - 12, y + 8); ctx.stroke();
+  lines.forEach((l, i) => tx(l, x, y + 24 + i * 18, 15, { w: 600, f: SANS, c: '#1C1F22' }));
+  if (prix) tx(prix.replace(' la pièce', '').replace(' la part', ' / part'), x, y + 24 + lines.length * 18 + 6, 16, { w: 700, c: '#8A4B1C' });
+  if (clip) { const cg = ctx.createLinearGradient(0, y - 12, 0, y + 6); cg.addColorStop(0, '#D7DBDF'); cg.addColorStop(1, '#8E959C'); ctx.fillStyle = cg; rr(x - 16, y - 12, 32, 16, 3); ctx.fill(); }
+  ctx.restore();
+  return { x: x - w / 2, y: clip ? y - 12 : y, w, h: clip ? h + 12 : h + 30 };
+}
+function shelf(y, x0 = 40, x1 = 1160) {
+  let g = ctx.createLinearGradient(0, y, 0, y + 26); g.addColorStop(0, '#9C6B43'); g.addColorStop(1, '#5E3B22');
+  ctx.fillStyle = g; ctx.fillRect(x0, y, x1 - x0, 26);
+  ctx.fillStyle = 'rgba(255,230,200,0.25)'; ctx.fillRect(x0, y, x1 - x0, 3);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(x0, y + 26, x1 - x0, 10);
+}
+function glassOverlay() {
+  ctx.save(); ctx.globalAlpha = 0.07; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.moveTo(180, 0); ctx.lineTo(320, 0); ctx.lineTo(80, CH); ctx.lineTo(-60, CH); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(380, 0); ctx.lineTo(420, 0); ctx.lineTo(180, CH); ctx.lineTo(140, CH); ctx.fill();
+  ctx.restore();
+}
+function woodWall() {
+  const g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#3A2A1F'); g.addColorStop(1, '#22180F');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 2; for (let x = 0; x < CW; x += 120) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, CH); ctx.stroke(); }
+  const r = rng(7); ctx.strokeStyle = 'rgba(255,220,180,0.04)'; ctx.lineWidth = 1;
+  for (let i = 0; i < 90; i++) { const x = r() * CW, y = r() * CH; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 10, y + 40, x - 8, y + 90, x + 4, y + 140); ctx.stroke(); }
+  // spots
+  [200, 600, 1000].forEach(x => { const s = ctx.createRadialGradient(x, -40, 10, x, 80, 420); s.addColorStop(0, 'rgba(255,214,150,0.22)'); s.addColorStop(1, 'rgba(255,214,150,0)'); ctx.fillStyle = s; ctx.fillRect(0, 0, CW, CH); });
+}
+function basket(x, y, w, h) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, h + 4, w * 0.55, 10, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0); ctx.lineTo(w * 0.4, h); ctx.lineTo(-w * 0.4, h); ctx.closePath();
+  const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, '#8A5A2E'); g.addColorStop(0.5, '#C08A4F'); g.addColorStop(1, '#7A4E26');
+  ctx.fillStyle = g; ctx.fill(); ctx.save(); ctx.clip();
+  ctx.strokeStyle = 'rgba(60,35,15,0.45)'; ctx.lineWidth = 2;
+  for (let yy = 8; yy < h; yy += 12) { ctx.beginPath(); ctx.moveTo(-w, yy); ctx.lineTo(w, yy); ctx.stroke(); }
+  for (let xx = -w; xx < w; xx += 16) { ctx.beginPath(); ctx.moveTo(xx, 0); ctx.lineTo(xx * 0.8, h); ctx.stroke(); }
+  ctx.restore();
+  ctx.fillStyle = '#6B4320'; rr(-w / 2 - 4, -6, w + 8, 12, 6); ctx.fill();
+  ctx.restore();
+}
+function tray(x, y, w, h) {
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; rr(x + 4, y + 6, w, h, 8); ctx.fill();
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#E9EBEE'); g.addColorStop(1, '#B9BEC4');
+  ctx.fillStyle = g; rr(x, y, w, h, 8); ctx.fill();
+  ctx.fillStyle = '#F7F4EE'; rr(x + 10, y + 6, w - 20, h - 12, 6); ctx.fill();
+  ctx.strokeStyle = 'rgba(180,170,150,0.6)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.5; rr(x + 16, y + 10, w - 32, h - 20, 5); ctx.stroke(); ctx.setLineDash([]);
+}
+function painChoc(x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(4, s * 0.34, s * 0.95, s * 0.14, 0, 0, 7); ctx.fill();
+  const g = ctx.createLinearGradient(0, -s * 0.4, 0, s * 0.35); g.addColorStop(0, '#E7A552'); g.addColorStop(0.5, '#C47A2C'); g.addColorStop(1, '#8A4C18');
+  ctx.fillStyle = g; rr(-s * 0.9, -s * 0.38, s * 1.8, s * 0.72, s * 0.3); ctx.fill();
+  ctx.strokeStyle = 'rgba(110,55,15,0.55)'; ctx.lineWidth = 2;
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.8, i * s * 0.1 + s * 0.06); ctx.quadraticCurveTo(0, i * s * 0.1 - s * 0.04, s * 0.8, i * s * 0.1 + s * 0.06); ctx.stroke(); }
+  ctx.fillStyle = '#3B1F10'; rr(-s * 0.92, -s * 0.06, s * 0.12, s * 0.12, 3); ctx.fill(); rr(s * 0.8, -s * 0.06, s * 0.12, s * 0.12, 3); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,205,0.35)'; ctx.beginPath(); ctx.ellipse(-s * 0.2, -s * 0.26, s * 0.55, s * 0.07, 0, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function chausson(x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(4, s * 0.1, s * 0.95, s * 0.14, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-s * 0.9, 0); ctx.bezierCurveTo(-s * 0.9, -s * 0.85, s * 0.9, -s * 0.85, s * 0.9, 0); ctx.closePath();
+  const g = ctx.createLinearGradient(0, -s * 0.7, 0, 0); g.addColorStop(0, '#DFA04C'); g.addColorStop(0.6, '#B46A22'); g.addColorStop(1, '#7E4313');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,225,170,0.6)'; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-s * 0.55 + i * s * 0.26, -s * 0.12); ctx.lineTo(-s * 0.4 + i * s * 0.26, -s * 0.52); ctx.stroke(); }
+  ctx.strokeStyle = '#8A4E1C'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-s * 0.9, 0); ctx.lineTo(s * 0.9, 0); ctx.stroke();
+  ctx.restore();
+}
+function quiche(x, y, s) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(4, s * 0.12, s * 1.05, s * 0.32, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#C9873A'; ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.34, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#B06F28'; ctx.fillRect(-s, 0, 2 * s, s * 0.16); ctx.beginPath(); ctx.ellipse(0, s * 0.16, s, s * 0.34, 0, 0, Math.PI); ctx.fill();
+  const g = ctx.createRadialGradient(-s * 0.2, -s * 0.1, 4, 0, 0, s); g.addColorStop(0, '#F6D98A'); g.addColorStop(1, '#D9A550');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, -2, s * 0.88, s * 0.28, 0, 0, 7); ctx.fill();
+  const r = rng(3); for (let i = 0; i < 30; i++) { ctx.fillStyle = r() > 0.5 ? 'rgba(170,90,40,0.7)' : 'rgba(200,120,60,0.6)'; ctx.beginPath(); ctx.ellipse((r() - 0.5) * s * 1.5, (r() - 0.5) * s * 0.4, 5, 3, r() * 3, 0, 7); ctx.fill(); }
+  // part retirée
+  ctx.fillStyle = '#F7F4EE'; ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(s * 0.9, -s * 0.05); ctx.lineTo(s * 0.62, s * 0.25); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#E8C77A'; ctx.beginPath(); ctx.moveTo(0, -2); ctx.lineTo(s * 0.62, s * 0.25); ctx.lineTo(s * 0.62, s * 0.4); ctx.lineTo(0, s * 0.13); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function feuillete(x, y, s) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(4, s * 0.3, s * 0.8, s * 0.12, 0, 0, 7); ctx.fill();
+  for (let k = 0; k < 6; k++) { ctx.fillStyle = k % 2 ? '#E9B866' : '#C98632'; rr(-s * 0.7, -s * 0.25 + k * s * 0.08, s * 1.4, s * 0.09, 3); ctx.fill(); }
+  const g = ctx.createLinearGradient(0, -s * 0.4, 0, -s * 0.2); g.addColorStop(0, '#E4A04A'); g.addColorStop(1, '#B26A22');
+  ctx.fillStyle = g; rr(-s * 0.72, -s * 0.42, s * 1.44, s * 0.22, 6); ctx.fill();
+  ctx.fillStyle = 'rgba(250,225,150,0.8)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(-s * 0.5 + i * s * 0.2, -s * 0.34, 7, 4, 0, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function fridgeBg() {
+  const g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#2B3238'); g.addColorStop(1, '#1A1F23');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  ctx.fillStyle = 'rgba(190,225,255,0.08)'; ctx.fillRect(0, 0, CW, 18);
+  ctx.fillStyle = 'rgba(210,235,255,0.5)'; ctx.fillRect(40, 30, CW - 80, 4);
+  const s = ctx.createLinearGradient(0, 30, 0, 300); s.addColorStop(0, 'rgba(200,230,255,0.18)'); s.addColorStop(1, 'rgba(200,230,255,0)');
+  ctx.fillStyle = s; ctx.fillRect(40, 34, CW - 80, 270);
+  // plaque inox
+  const g2 = ctx.createLinearGradient(0, 360, 0, CH); g2.addColorStop(0, '#9AA3AB'); g2.addColorStop(1, '#5C646B');
+  ctx.fillStyle = g2; ctx.fillRect(0, 372, CW, CH - 372);
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(0, 372, CW, 3);
+}
+function ardoiseShape(x, y, w, h) {
+  ctx.fillStyle = '#6E4B2E'; rr(x - 10, y - 10, w + 20, h + 20, 6); ctx.fill();
+  const g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#2E3336'); g.addColorStop(1, '#1F2326');
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = 'rgba(255,255,255,0.03)'; for (let i = 0; i < 12; i++) ctx.fillRect(x + i * 30, y, 14, h);
+}
+const CHALK = '"Caveat", "Comic Sans MS", cursive';
+function chalk(s, x, y, size, a = 'left') { tx(s, x, y, size, { f: CHALK, w: 600, c: 'rgba(245,242,235,0.92)', a }); }
+function paperDoc(x, y, w, h, title, rot, lines = 7) {
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-w / 2 + 5, -h / 2 + 7, w, h);
+  ctx.fillStyle = '#FBFAF4'; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.fillStyle = '#23282D'; ctx.fillRect(-w / 2, -h / 2, w, 30);
+  tx('FICHE DE FABRICATION', 0, -h / 2 + 15, 10, { w: 700, c: '#E9C29A' });
+  const tl = wrapLines(title, w - 24, 17, SERIF);
+  tl.forEach((l, i) => tx(l, 0, -h / 2 + 52 + i * 21, 17, { f: SERIF, w: 400, c: '#1C1F22' }));
+  ctx.strokeStyle = '#D9D4C8'; ctx.lineWidth = 1.5;
+  for (let i = 0; i < lines; i++) { const yy = -h / 2 + 64 + tl.length * 21 + i * 16; if (yy > h / 2 - 12) break; ctx.beginPath(); ctx.moveTo(-w / 2 + 14, yy); ctx.lineTo(w / 2 - 14 - (i % 3) * 22, yy); ctx.stroke(); }
+  ctx.fillStyle = '#B33A2B'; ctx.beginPath(); ctx.arc(-w / 2 + 14, -h / 2 + 15, 6, 0, 7); ctx.fill(); ctx.arc(w / 2 - 14, -h / 2 + 15, 6, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-w / 2 + 12, -h / 2 + 13, 2, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+// Chaque scène dessine et renvoie {id: rect}
+const SCENES = {
+ pains(Z) {
+  woodWall(); shelf(250); shelf(500);
+  const hit = {}; const it = id => Z.items.find(i => i.id === id);
+  basket(160, 160, 150, 90);
+  [[-0.08, 1], [0.12, 2], [-0.22, 3], [0.25, 4]].forEach(([r, s], k) => loaf(130 + k * 22, 132, 210, 24, { kind: 'baguette', crust: '#C98A3E', score: 'baguette', seed: s, rot: -1.35 + r, flour: 0.2 }));
+  basket(160, 160, 150, 90);
+  loaf(440, 244, 220, 88, { kind: 'boule', crust: '#6E4428', crackle: true, flour: 0.5, seed: 4 });
+  loaf(720, 244, 240, 76, { kind: 'batard', crust: '#8C5A30', score: 'line', specks: true, seed: 5 });
+  loaf(1000, 244, 210, 92, { kind: 'boule', crust: '#B9773A', score: 'cross', flour: 1.2, seed: 6 });
+  loaf(300, 494, 250, 80, { kind: 'batard', crust: '#7E4F2A', score: 'batard', specks: true, seed: 8 });
+  loaf(680, 494, 280, 104, { kind: 'boule', crust: '#A6642C', score: 'square', flour: 0.8, seed: 9 });
+  loaf(1000, 488, 320, 38, { kind: 'baguette', crust: '#C08038', score: 'baguette', seed: 12 }); loaf(1010, 496, 310, 36, { kind: 'baguette', crust: '#B9773A', score: 'baguette', seed: 13 });
+  const T = (id, x, y) => { const r = tag(x, y, it(id).nom, it(id).prix || '', 170, true); hit[id] = r; };
+  T('trad', 160, 282); T('seigle', 440, 282); T('meteil', 720, 282); T('campagne', 1000, 282);
+  T('complet', 300, 532); T('levain', 680, 532);
+  hit.trad.prod = [80, 0, 170, 250]; hit.seigle.prod = [325, 150, 230, 100]; hit.meteil.prod = [595, 165, 250, 85]; hit.campagne.prod = [890, 145, 220, 105];
+  hit.complet.prod = [170, 410, 260, 90]; hit.levain.prod = [535, 385, 290, 115];
+  glassOverlay(); return hit;
+ },
+ vienn(Z) {
+  const g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#3B2C22'); g.addColorStop(0.45, '#2A1F18'); g.addColorStop(0.46, '#CFC6B8'); g.addColorStop(1, '#A79C8C');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  const s = ctx.createRadialGradient(600, 0, 20, 600, 200, 700); s.addColorStop(0, 'rgba(255,220,160,0.25)'); s.addColorStop(1, 'rgba(255,220,160,0)'); ctx.fillStyle = s; ctx.fillRect(0, 0, CW, CH);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(0, 274, CW, 3);
+  shelf(150, 40, 1160);
+  [[110,'boule'],[250,'batard'],[400,'boule'],[560,'batard'],[720,'boule'],[870,'batard'],[1030,'boule']].forEach(([x,k],i)=>loaf(x,144,k==='boule'?120:150,k==='boule'?56:46,{kind:k,crust:['#B9773A','#A6642C','#C08038'][i%3],score:k==='boule'?'cross':'batard',flour:0.5,seed:40+i}));
+  ctx.fillStyle = 'rgba(30,20,12,0.35)'; ctx.fillRect(0, 0, CW, 190);
+  const hit = {}; const it = id => Z.items.find(i => i.id === id);
+  const X = [160, 450, 750, 1040];
+  X.forEach(x => tray(x - 130, 300, 260, 150));
+  croissant(110, 360, 44, -0.15); croissant(210, 352, 44, 0.12); croissant(160, 412, 44, 0.05);
+  painChoc(400, 352, 52, -0.06); painChoc(500, 360, 52, 0.05); painChoc(450, 414, 52, 0);
+  brioche(695, 400, 62); brioche(800, 392, 62); brioche(750, 440, 56);
+  chausson(990, 380, 70, -0.1); chausson(1090, 412, 70, 0.12);
+  ['croissant', 'pac', 'brioche', 'chausson'].forEach((id, k) => { const r = tag(X[k], 196, it(id).nom, it(id).prix, 170); hit[id] = r; hit[id].prod = [X[k] - 130, 300, 260, 150]; });
+  glassOverlay(); return hit;
+ },
+ snack(Z) {
+  fridgeBg(); const hit = {}; const it = id => Z.items.find(i => i.id === id);
+  ctx.fillStyle = 'rgba(210,235,255,0.35)'; ctx.fillRect(40, 250, CW - 80, 5);
+  for (let i = 0; i < 16; i++) { const x = 80 + i * 66, col = ['rgba(120,190,230,0.55)', 'rgba(230,150,80,0.6)', 'rgba(150,200,120,0.55)'][i % 3];
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x + 3, 248, 34, 4);
+    ctx.fillStyle = col; rr(x, 140, 34, 108, 8); ctx.fill(); rr(x + 10, 118, 14, 26, 3); ctx.fill();
+    ctx.fillStyle = '#E8EDF1'; rr(x + 9, 112, 16, 9, 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(x + 2, 180, 30, 30);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x + 6, 146, 5, 90); }
+  tray(70, 390, 330, 150); sandwich(235, 470, 82); sandwich(240, 500, 82);
+  tray(440, 390, 330, 150); quiche(605, 460, 120);
+  tray(810, 390, 330, 150); feuillete(910, 480, 70); feuillete(1040, 470, 70); feuillete(975, 510, 70);
+  [['jambon', 235], ['quiche', 605], ['feuillete', 975]].forEach(([id, x]) => { const r = tag(x, 300, it(id).nom, it(id).prix, 200); hit[id] = r; hit[id].prod = [x - 165, 390, 330, 150]; });
+  ctx.save(); ctx.globalAlpha = 0.06; ctx.fillStyle = '#DDF0FF'; ctx.beginPath(); ctx.moveTo(500, 0); ctx.lineTo(620, 0); ctx.lineTo(380, CH); ctx.lineTo(260, CH); ctx.fill(); ctx.restore();
+  return hit;
+ },
+ facade(Z) {
+  const hit = {};
+  // ciel / rue
+  let g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#D8D2C6'); g.addColorStop(1, '#C4BDB0'); ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  // pierre
+  ctx.fillStyle = '#E3DACB'; ctx.fillRect(0, 0, 860, 520);
+  ctx.strokeStyle = 'rgba(150,135,110,0.35)'; ctx.lineWidth = 1.5;
+  for (let y = 0; y < 520; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(860, y); ctx.stroke(); for (let x = (y / 40) % 2 ? 0 : 60; x < 860; x += 120) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 40); ctx.stroke(); } }
+  // bandeau enseigne
+  ctx.fillStyle = '#23282D'; ctx.fillRect(40, 40, 780, 120);
+  ctx.strokeStyle = '#B8743A'; ctx.lineWidth = 2; ctx.strokeRect(52, 52, 756, 96);
+  tx('Au Fournil des Ducs', 430, 88, 44, { f: SERIF, w: 400, c: '#F1E9DC' });
+  tx('ARTISAN BOULANGER', 430, 128, 18, { w: 700, c: '#D49A5E' });
+  hit.artisan = { x: 296, y: 114, w: 268, h: 30 };
+  // vitrine + porte
+  ctx.fillStyle = '#2A3036'; ctx.fillRect(60, 190, 480, 300); ctx.fillRect(580, 190, 220, 330);
+  g = ctx.createLinearGradient(70, 200, 530, 480); g.addColorStop(0, '#4A5560'); g.addColorStop(1, '#2E363E'); ctx.fillStyle = g; ctx.fillRect(72, 202, 456, 276);
+  ctx.fillStyle = 'rgba(255,214,150,0.25)'; ctx.fillRect(72, 380, 456, 98);
+  for (let i = 0; i < 5; i++) loaf(130 + i * 90, 440, 80, 34, { kind: 'boule', crust: '#B9773A', score: 'cross', flour: 0.6, seed: 20 + i });
+  ctx.fillStyle = '#3A434B'; ctx.fillRect(592, 202, 196, 318); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(606, 216, 168, 200);
+  ctx.fillStyle = '#B8743A'; ctx.beginPath(); ctx.arc(760, 380, 6, 0, 7); ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(200, 202); ctx.lineTo(260, 202); ctx.lineTo(160, 478); ctx.lineTo(100, 478); ctx.fill(); ctx.restore();
+  // trottoir
+  ctx.fillStyle = '#A8A094'; ctx.fillRect(0, 520, CW, 80); ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(0, 520, CW, 6);
+  // chevalet
+  ctx.strokeStyle = '#6E4B2E'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(910, 150); ctx.lineTo(880, 560); ctx.moveTo(1110, 150); ctx.lineTo(1140, 560); ctx.stroke();
+  ardoiseShape(900, 150, 220, 330);
+  chalk('Aujourd\'hui', 1010, 190, 30, 'center');
+  ctx.strokeStyle = 'rgba(245,242,235,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(940, 212); ctx.lineTo(1080, 212); ctx.stroke();
+  chalk('Pain bio', 918, 262, 27); chalk('5,90 €', 1104, 296, 26, 'right');
+  chalk('Pain aux graines', 918, 352, 27); chalk('bio', 918, 382, 27); chalk('6,40 €', 1104, 412, 26, 'right');
+  chalk('Bonne journée !', 1010, 456, 22, 'center');
+  hit.bio1 = { x: 908, y: 240, w: 204, h: 72 }; hit.bio2 = { x: 908, y: 330, w: 204, h: 98 };
+  return hit;
+ },
+ fournil(Z) {
+  const hit = {};
+  let g = ctx.createLinearGradient(0, 0, 0, CH); g.addColorStop(0, '#E9E6E0'); g.addColorStop(1, '#CFCAC1'); ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+  // carrelage
+  ctx.strokeStyle = 'rgba(150,145,135,0.35)'; ctx.lineWidth = 1.5; for (let x = 0; x < CW; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, CH); ctx.stroke(); } for (let y = 0; y < CH; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CW, y); ctx.stroke(); }
+  // tableau liège
+  ctx.fillStyle = '#7A5A3A'; ctx.fillRect(40, 40, 1120, 520);
+  g = ctx.createLinearGradient(0, 56, 0, 544); g.addColorStop(0, '#C49A68'); g.addColorStop(1, '#AD8454'); ctx.fillStyle = g; ctx.fillRect(56, 56, 1088, 488);
+  const r = rng(11); for (let i = 0; i < 900; i++) { ctx.fillStyle = `rgba(${r() > 0.5 ? '90,60,30' : '230,200,150'},${0.15 + r() * 0.2})`; ctx.fillRect(56 + r() * 1088, 56 + r() * 488, 2, 2); }
+  const pos = [[90, 90, -0.03], [310, 110, 0.025], [530, 85, -0.015], [750, 105, 0.03], [960, 92, -0.02]];
+  Z.items.forEach((it, k) => { const [x, y, rot] = pos[k]; paperDoc(x, y, 180, 250, it.nom, rot, 10); hit[it.id] = { x, y, w: 180, h: 250 }; });
+  tx('Production du jour', 600, 400, 30, { f: SERIF, w: 400, c: '#3A2A1C' });
+  tx('Toutes les fiches doivent rester affichées pendant le service', 600, 436, 16, { c: '#4E3A26' });
+  return hit;
+ },
+};
+</script>
+<script>// ===== Moteur du jeu =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ALL = ZONES.flatMap(z => z.items.map(i => (i.zone = z.id, i)));
+const ST = {}; // id -> {v:'ok'|'ko', m:motif, pts}
+let zi = 0, cur = null, choice = null, motif = null, hits = {};
+$('#sTot').textContent = ALL.length;
+
+function counts() { $('#sDone').textContent = Object.keys(ST).length; }
+function statusOf(id) { const s = ST[id]; return s ? s.v : ''; }
+
+// ---------- zone ----------
+function showZone() {
+  const Z = ZONES[zi];
+  $('#intro').hidden = true; $('#pvsec').hidden = true; $('#zone').hidden = false;
+  $('#sZone').textContent = `${zi + 1} / ${ZONES.length}`;
+  $('#zK').textContent = `Zone ${zi + 1} sur ${ZONES.length}`;
+  $('#zT').textContent = Z.titre; $('#zI').textContent = Z.intro; $('#zN').textContent = Z.note;
+  $('#steps').innerHTML = ZONES.map((_, k) => `<span class="${k < zi ? 'done' : k === zi ? 'cur' : ''}"></span>`).join('');
+  $('#next').textContent = zi === ZONES.length - 1 ? 'Rédiger le procès-verbal' : 'Zone suivante';
+  draw(); refresh(); window.scrollTo(0, 0);
+}
+function draw() {
+  const Z = ZONES[zi], cv = $('#cv');
+  ctx = cv.getContext('2d'); ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, CW, CH);
+  hits = SCENES[Z.id](Z);
+  const st = $('#stage'); st.querySelectorAll('.spot').forEach(e => e.remove());
+  Z.items.forEach((it, k) => {
+    const h = hits[it.id]; const rects = [[h.x, h.y, h.w, h.h]]; if (h.prod) rects.push(h.prod);
+    rects.forEach(([x, y, w, hh], j) => {
+      const b = document.createElement('button'); b.className = 'spot'; b.dataset.id = it.id;
+      b.style.cssText = `left:${x / CW * 100}%;top:${y / CH * 100}%;width:${w / CW * 100}%;height:${hh / CH * 100}%`;
+      b.setAttribute('aria-label', `Examiner : ${it.nom}`); if (j) b.tabIndex = -1;
+      if (j === 0) b.innerHTML = `<span class="num">${k + 1}</span>`;
+      b.onclick = () => openExam(it); st.appendChild(b);
+    });
+  });
+}
+function refresh() {
+  const Z = ZONES[zi];
+  $('#dossier').innerHTML = Z.items.map((it, k) => { const s = statusOf(it.id); return `<button class="row ${s}" data-id="${it.id}"><span class="n">${k + 1}</span><span>${esc(it.nom)}</span><span class="s">${s === 'ok' ? 'Conforme' : s === 'ko' ? 'Relevé' : 'À examiner'}</span></button>`; }).join('');
+  $('#dossier').querySelectorAll('.row').forEach(b => b.onclick = () => openExam(Z.items.find(i => i.id === b.dataset.id)));
+  document.querySelectorAll('.spot').forEach(b => { b.classList.remove('ok', 'ko'); const s = statusOf(b.dataset.id); if (s) b.classList.add(s); });
+  const left = Z.items.filter(i => !ST[i.id]).length;
+  $('#zLeft').textContent = left ? `Encore ${left} élément${left > 1 ? 's' : ''} à examiner dans cette zone.` : 'Zone entièrement contrôlée.';
+  $('#next').disabled = left > 0; counts();
+}
+
+// ---------- examen ----------
+function leftPanel(it) {
+  const z = it.zone;
+  if (z === 'fournil') return '';
+  let h = '<div><div class="cap">Ce que voit le client</div>';
+  if (it.id === 'artisan') h += `<div class="enseigne"><div class="a">Au Fournil des Ducs</div><div class="b">ARTISAN BOULANGER</div></div>`;
+  else if (z === 'facade') h += `<div class="chalkb">${esc(it.nom.replace('Ardoise : ', '').replace(/[«»]/g, '').trim())}<small>${esc(it.prix)}</small></div>`;
+  else {
+    h += `<div class="etiq"><div class="nm">${esc(it.nom)}</div>`;
+    h += it.prix ? `<div class="px">${esc(it.prix)}</div>` : `<div class="px miss">Aucun prix sur l'étiquette</div>`;
+    if (it.alg === '') h += `<div class="al">Allergènes : voir le tableau à l'entrée</div>`;
+    else if (it.alg) h += `<div class="al">Contient : ${esc(it.alg)}</div>`;
+    else h += `<div class="al">Aucune mention d'allergènes</div>`;
+    if (it.orig) h += `<div class="al">${esc(it.orig)}</div>`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function fichePanel(it) {
+  const z = it.zone;
+  const titre = z === 'fournil' ? 'Fiche de fabrication affichée au fournil' : z === 'facade' ? 'Renseignements recueillis auprès du gérant' : 'Fiche produit remise par le boulanger';
+  return `<div><div class="cap">${z === 'fournil' ? 'Document examiné' : 'Ce que tu constates'}</div><div class="fiche"><div class="fh">${titre}</div><table>${it.fiche.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table></div></div>`;
+}
+function openExam(it) {
+  cur = it; choice = null; motif = null;
+  $('#mT').textContent = it.nom;
+  const lp = leftPanel(it);
+  $('#mCols').style.gridTemplateColumns = lp ? '' : '1fr';
+  $('#mCols').innerHTML = lp + fichePanel(it);
+  $('#mList').innerHTML = MOTIFS.map(g => `<div class="mg"><div class="t">${esc(g.g)}</div>${g.items.map(([k, t]) => `<label class="mo"><input type="radio" name="motif" value="${k}"><span>${esc(t)}</span></label>`).join('')}</div>`).join('');
+  $('#mList').querySelectorAll('input').forEach(r => r.onchange = () => { motif = r.value; upd(); });
+  document.querySelectorAll('.vb').forEach(b => b.classList.remove('sel'));
+  const done = ST[it.id];
+  $('#mV').style.display = done ? 'none' : ''; $('#mM').classList.remove('on');
+  if (done) showFb(it, done); else $('#mF').classList.remove('on');
+  upd(); $('#veil').classList.add('on'); $('#veil').scrollTop = 0;
+}
+document.querySelectorAll('.vb').forEach(b => b.onclick = () => {
+  choice = b.dataset.v; document.querySelectorAll('.vb').forEach(x => x.classList.toggle('sel', x === b));
+  $('#mM').classList.toggle('on', choice === 'ko'); upd();
+});
+function upd() { $('#mGo').disabled = !(choice === 'ok' || (choice === 'ko' && motif)); }
+$('#mGo').onclick = () => {
+  const it = cur, good = it.ok ? choice === 'ok' : choice === 'ko';
+  let pts = good ? 2 : 0; const mOK = !it.ok && choice === 'ko' && motif === it.motif; if (mOK) pts += 2;
+  ST[it.id] = { v: choice, m: choice === 'ko' ? motif : null, pts, good, mOK };
+  $('#mV').style.display = 'none'; showFb(it, ST[it.id]); refresh();
+};
+function showFb(it, s) {
+  let h, bad = false;
+  if (it.ok && s.v === 'ok') h = 'Bien vu : ce produit est conforme.';
+  else if (it.ok) { h = 'Relevé injustifié : ce produit est conforme.'; bad = true; }
+  else if (s.v === 'ok') { h = 'Non-conformité manquée.'; bad = true; }
+  else if (s.mOK) h = 'Non-conformité relevée, avec le bon motif.';
+  else { h = 'Bonne détection, mais le motif n\'est pas le bon.'; bad = true; }
+  let t = esc(it.exp);
+  if (!it.ok) t += `<div style="margin-top:8px"><b>Motif attendu :</b> ${esc(MOTIF_TXT[it.motif])}</div>`;
+  if (s.v === 'ko' && !s.mOK) t += `<div style="margin-top:4px;color:var(--soft)">Ton motif : ${esc(MOTIF_TXT[s.m])}</div>`;
+  $('#mFh').textContent = h; $('#mFt').innerHTML = t; $('#mFr').textContent = 'Référence du cours : ' + it.ref;
+  $('#mF').classList.add('on'); $('#mF').classList.toggle('bad', bad);
+}
+const closeM = () => { $('#veil').classList.remove('on'); };
+$('#mX').onclick = closeM; $('#mClose').onclick = closeM;
+$('#veil').onclick = e => { if (e.target.id === 'veil') closeM(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+$('#next').onclick = () => { if (zi < ZONES.length - 1) { zi++; showZone(); } else pv(); };
+$('#go').onclick = async () => {
+  try { await Promise.all(['400 20px "DM Serif Display"', '500 20px "DM Sans"', '700 20px "DM Sans"', '600 20px "Caveat"'].map(f => document.fonts.load(f))); } catch (e) { }
+  showZone();
+};
+
+// ---------- procès-verbal ----------
+function pv() {
+  $('#zone').hidden = true; const S = $('#pvsec'); S.hidden = false; $('#sZone').textContent = 'terminé';
+  const max = ALL.reduce((a, i) => a + (i.ok ? 2 : 4), 0), pts = ALL.reduce((a, i) => a + (ST[i.id]?.pts || 0), 0);
+  const n20 = Math.round(pts / max * 200) / 10;
+  const juste = ALL.filter(i => !i.ok && ST[i.id]?.v === 'ko' && ST[i.id].mOK);
+  const motifFaux = ALL.filter(i => !i.ok && ST[i.id]?.v === 'ko' && !ST[i.id].mOK);
+  const manque = ALL.filter(i => !i.ok && ST[i.id]?.v === 'ok');
+  const tort = ALL.filter(i => i.ok && ST[i.id]?.v === 'ko');
+  const nc = ALL.filter(i => !i.ok).length;
+  const app = n20 >= 17 ? 'Contrôle rigoureux : tu maîtrises la réglementation.' : n20 >= 13 ? 'Bon contrôle : quelques points à reprendre.' : n20 >= 9 ? 'Contrôle incomplet : revois les points ci-dessous avant l\'évaluation.' : 'Contrôle à refaire : reprends le cours S1.2 et S1.8.3.';
+  const nom = $('#nom').value.trim() || '—';
+  const d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const li = (arr, f, none = 'Aucune.') => arr.length ? `<ol>${arr.map(f).join('')}</ol>` : `<p class="empty">${none}</p>`;
+  const zn = id => ZONES.find(z => z.id === id).titre;
+  const refs = [...new Set([...motifFaux, ...manque, ...tort].map(i => i.ref.replace(/\s*[①②③④]$/, '')))];
+  S.innerHTML = `<div class="pv">
+   <div class="hd"><div><div class="kicker">Document de contrôle</div><h2>Procès-verbal de contrôle</h2></div><div class="meta">N° ${new Date().getFullYear()}-${String(Math.floor(Math.random() * 9000) + 1000)}<br>${d}</div></div>
+   <dl><dt>Établissement contrôlé</dt><dd>Au Fournil des Ducs, boulangerie-pâtisserie (fictive), Dijon</dd><dt>Contrôleur</dt><dd>${esc(nom)}</dd><dt>Éléments examinés</dt><dd>${Object.keys(ST).length} sur ${ALL.length}, dans 5 zones</dd><dt>Non-conformités relevées</dt><dd>${juste.length + motifFaux.length} sur ${nc} présentes</dd></dl>
+   <h4>Non-conformités constatées et motivées</h4>${li(juste, i => `<li><b>${esc(i.nom)}</b> (${esc(zn(i.zone))})<small>${esc(MOTIF_TXT[i.motif])}</small></li>`)}
+   <h4>Non-conformités relevées avec un motif erroné</h4>${li(motifFaux, i => `<li><b>${esc(i.nom)}</b><small>Motif retenu : ${esc(MOTIF_TXT[ST[i.id].m])} · Motif exact : ${esc(MOTIF_TXT[i.motif])}</small></li>`)}
+   <h4>Non-conformités non détectées</h4>${li(manque, i => `<li><b>${esc(i.nom)}</b><small>${esc(MOTIF_TXT[i.motif])}</small></li>`)}
+   <h4>Relevés injustifiés (produits conformes)</h4>${li(tort, i => `<li><b>${esc(i.nom)}</b><small>${esc(i.exp)}</small></li>`, 'Aucun.')}
+   <div class="note20"><div class="big">${String(n20).replace('.', ',')}<span style="font-size:24px"> / 20</span></div><div><b>${pts} points sur ${max}</b><br>${app}</div></div>
+   ${refs.length ? `<h4>Points de cours à revoir</h4><ul>${refs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+   <div class="sign"><span>Signature du contrôleur</span><span>Visa du professeur</span></div>
+  </div>
+  <div class="pvact"><button class="btn cu" onclick="window.print()">Imprimer ou enregistrer en PDF</button><button class="btn ghost" id="again">Recommencer le contrôle</button></div>`;
+  $('#again').onclick = () => { for (const k in ST) delete ST[k]; zi = 0; showZone(); };
+  window.scrollTo(0, 0);
+}
+</script>
+</body></html>
