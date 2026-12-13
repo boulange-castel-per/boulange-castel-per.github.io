@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script src="assets/acces.js" data-classe="1re"></script>
 <title>Organigramme TP 1re</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -72,6 +73,7 @@ tfoot td.hab{background:var(--band);color:#fbf4ea}
 @media(max-width:600px){th.nm{width:140px;min-width:140px}.meta input{width:100%}.meta label{flex:1 1 140px}}
 .backlink{display:inline-block;margin-bottom:10px;color:#e2cdb5;text-decoration:none;font-size:15px}.backlink:hover{color:#fbf4ea;text-decoration:underline}
 @media print{.backlink{display:none}}
+#vue{margin:0 0 16px;padding:12px 16px;border-left:4px solid #b3261e;background:light-dark(#fbecea,#3a1d1a);font-weight:600}
 </style>
 </head>
 <body>
@@ -87,7 +89,8 @@ tfoot td.hab{background:var(--band);color:#fbf4ea}
 </header>
 
 <main class="band">
-  <p class="how"><b>1.</b> Choisis une étape · <b>2.</b> Clique sur les cases (ou glisse avec la souris) — <b>1 case = 15 min</b> · <b>3.</b> Clique sur « Télécharger en image » et dépose l'image dans ton post Padlet (ou « Enregistrer en PDF »). Le dernier quart d'heure de chaque journée (H) est réservé à l'habillage.</p>
+  <div id="vue" style="display:none"></div>
+  <p class="how"><b>1.</b> Choisis une étape · <b>2.</b> Clique sur les cases (ou glisse avec la souris) — <b>1 case = 15 min</b> · <b>3.</b> Écris ton nom en haut et clique sur « Envoyer au prof » (tu peux aussi télécharger l'image pour ton Padlet). Le dernier quart d'heure de chaque journée (H) est réservé à l'habillage.</p>
   <div class="pal" id="pal" role="toolbar" aria-label="Étapes"></div>
 
   <div class="scroll">
@@ -99,6 +102,7 @@ tfoot td.hab{background:var(--band);color:#fbf4ea}
   </div>
 
   <div class="acts">
+    <button id="send" class="pri">Envoyer au prof</button>
     <button id="png" class="pri">Télécharger en image</button>
     <button id="pdf" class="pri">Enregistrer en PDF</button>
     <button id="copy">Copier le texte</button>
@@ -114,6 +118,7 @@ tfoot td.hab{background:var(--band);color:#fbf4ea}
     <textarea id="txt" readonly aria-label="Organigramme en texte"></textarea>
     <p class="note" id="copied"></p>
   </div>
+  <p class="note" id="sendmsg" aria-live="polite" style="font-weight:600"></p>
   <p class="note" id="saved"></p>
 </main>
 <div id="printwrap"><img id="printimg" alt=""></div>
@@ -166,12 +171,18 @@ function example(){
   return S;
 }
 
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+let S, VUE=false;
+function pack(S){return{m:S.meta,r:S.rows.map(row=>{const g=[];let cur=null;Object.keys(row.c).map(Number).sort((a,b)=>a-b).forEach(i=>{const p=row.c[i];if(cur&&cur[0]===p&&cur[2]===i-1)cur[2]=i;else{cur=[p,i,i];g.push(cur)}});return[row.n,g]})}}
+function unpack(o){return{meta:o.m||{nom:'',date:'',tp:''},rows:(o.r||[]).map(([n,g])=>{const c={};g.forEach(([p,a,b])=>{for(let i=a;i<=b;i++)c[i]=p});return{n,c}})}}
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const hv=location.hash.match(/^#voir=(.+)$/);
+if(hv){try{S=unpack(JSON.parse(b64d(hv[1])));VUE=true}catch(e){S=null}}
+if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}}
 if(!S||!Array.isArray(S.rows))S=example();
 let active='pet';
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Ton travail est enregistré sur cet appareil.'}catch(e){}}
+function save(){if(VUE)return;try{localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Ton travail est enregistré sur cet appareil.'}catch(e){}}
 
 const pal=document.getElementById('pal');
 function renderPal(){
@@ -330,7 +341,19 @@ document.getElementById('pdf').addEventListener('click',async()=>{
   img.src=(await makeCanvas()).toDataURL('image/png');
 });
 renderPal();renderHead();renderBody();
+if(VUE){const v=document.getElementById('vue');v.style.display='block';v.textContent='Organigramme reçu de '+(S.meta.nom||'(sans nom)')+' : consultation. Tes modifications ici ne sont pas enregistrées.';document.getElementById('send').style.display='none';document.title='Organigramme de '+(S.meta.nom||'élève')}
+document.getElementById('send').addEventListener('click',()=>{
+  const msg=document.getElementById('sendmsg'),nom=(S.meta.nom||'').trim();
+  if(nom.split(/\s+/).length<2){msg.style.color='#b3261e';msg.textContent='Écris ton prénom et ton nom en haut de la page avant d\u2019envoyer.';const n=document.getElementById('m-nom');n.focus();n.scrollIntoView({block:'center'});return}
+  const filled=S.rows.filter(r=>Object.keys(r.c).length).length;
+  if(!filled){msg.style.color='#b3261e';msg.textContent='Ton organigramme est vide : remplis-le avant de l\u2019envoyer.';return}
+  const lien=location.origin+location.pathname+'#voir='+b64e(JSON.stringify(pack(S)));
+  const m=S.meta,d=m.date?new Date(m.date+'T12:00').toLocaleDateString('fr-FR'):'';
+  envoiDirect({nom,classe:'1re',jeu:'Organigramme'+(m.tp?' TP '+m.tp:''),resultat:(d?'Semaine du '+d+' · ':'')+filled+' ligne'+(filled>1?'s':'')+' remplie'+(filled>1?'s':''),detail:summary(),lien});
+  msg.style.color='#2F6B4F';msg.textContent='Organigramme envoyé à M. Perrier. Tu peux encore le modifier et le renvoyer si besoin.';
+});
 }
 </script>
+<script src="assets/envoi.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // Pour changer de formulaire : remplacer l'adresse et les numéros « entry » ci-dessous.
 const ENVOI = {
   action: 'https://docs.google.com/forms/d/e/1FAIpQLSddM8TBdzNK3qqkhOTirX1YU_lqNR1YRmJnJ_tKQSVGcqvU3A/formResponse',
-  champs: { nom: 'entry.212830387', classe: 'entry.1886867555', jeu: 'entry.344885817', resultat: 'entry.85685483', detail: 'entry.1848680077' },
+  champs: { nom: 'entry.212830387', classe: 'entry.1886867555', jeu: 'entry.344885817', resultat: 'entry.85685483', detail: 'entry.1848680077', lien: 'entry.1887196821' },
 };
 (function () {
   const css = `.envoi{margin:22px auto 0;max-width:560px;padding:18px 20px;border:1.5px solid rgba(0,0,0,.12);border-radius:8px;background:rgba(255,255,255,.7);text-align:left;font-family:inherit}
@@ -26,15 +26,19 @@ function envoiBloc(parent, d, avant) {
     if (nom.split(/\s+/).length < 2) { st.className = 'st ko'; st.textContent = 'Écris ton prénom ET ton nom.'; inp.focus(); return; }
     if (!ENVOI.action) { st.className = 'st ko'; st.textContent = 'L\'envoi n\'est pas encore activé : montre ton écran au prof.'; return; }
     try { localStorage.setItem('eleve_nom', nom); } catch (e) { }
-    const vals = { nom, classe: d.classe, jeu: d.jeu, resultat: d.resultat, detail: d.detail };
-    let fr = document.getElementById('envoi-frame');
-    if (!fr) { fr = document.createElement('iframe'); fr.name = fr.id = 'envoi-frame'; fr.style.display = 'none'; document.body.appendChild(fr); }
-    const f = document.createElement('form'); f.method = 'POST'; f.action = ENVOI.action; f.target = 'envoi-frame'; f.style.display = 'none';
-    for (const k in ENVOI.champs) { const i = document.createElement('input'); i.type = 'hidden'; i.name = ENVOI.champs[k]; i.value = vals[k] || ''; f.appendChild(i); }
-    document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 2000);
+    envoiDirect({ nom, classe: d.classe, jeu: d.jeu, resultat: d.resultat, detail: d.detail, lien: d.lien });
     btn.disabled = true; inp.disabled = true; btn.textContent = 'Envoyé';
     st.className = 'st ok'; st.textContent = 'Résultat envoyé à M. Perrier.';
   };
   if (avant) parent.insertBefore(b, avant); else parent.appendChild(b);
   return b;
+}
+
+// Envoi sans interface : vals = {nom, classe, jeu, resultat, detail, lien}
+function envoiDirect(vals) {
+  let fr = document.getElementById('envoi-frame');
+  if (!fr) { fr = document.createElement('iframe'); fr.name = fr.id = 'envoi-frame'; fr.style.display = 'none'; document.body.appendChild(fr); }
+  const f = document.createElement('form'); f.method = 'POST'; f.action = ENVOI.action; f.target = 'envoi-frame'; f.style.display = 'none';
+  for (const k in ENVOI.champs) { const i = document.createElement('input'); i.type = 'hidden'; i.name = ENVOI.champs[k]; i.value = vals[k] || ''; f.appendChild(i); }
+  document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 2000);
 }
