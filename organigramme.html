@@ -70,10 +70,13 @@ tfoot td.hab{background:var(--band);color:#fbf4ea}
 #printwrap{display:none}
 @media print{@page{size:A4 landscape;margin:8mm}body>*{display:none!important}body>#printwrap{display:block!important}#printimg{width:100%;height:auto}}
 @media(max-width:600px){th.nm{width:140px;min-width:140px}.meta input{width:100%}.meta label{flex:1 1 140px}}
+.backlink{display:inline-block;margin-bottom:10px;color:#e2cdb5;text-decoration:none;font-size:15px}.backlink:hover{color:#fbf4ea;text-decoration:underline}
+@media print{.backlink{display:none}}
 </style>
 </head>
 <body>
 <header class="band">
+  <a class="backlink" href="tp/">← Travaux pratiques</a>
   <h1>Organigramme de production</h1>
   <p class="sub">TP boulangerie — 1re Bac Pro · mardi 12h30–18h · mercredi 8h–12h30</p>
   <div class="meta">
