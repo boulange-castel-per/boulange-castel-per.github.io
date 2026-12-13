@@ -199,7 +199,8 @@ const pal=document.getElementById('pal');
 function renderPal(){
   const b=p=>`<button data-k="${p.k}" aria-pressed="${active===p.k}" title="${esc(p.d)}"><span class="sw ${p.k}"></span>${p.n}</button>`;
   pal.innerHTML=`<div class="grp"><div class="gh"><b>Phases actives</b> · c'est toi qui travailles. Deux peuvent se chevaucher (le pétrin tourne pendant que tu façonnes), jamais trois.</div><div class="gb">${PH.filter(p=>p.g==='a').map(b).join('')}</div></div>`+
-  `<div class="grp"><div class="gh"><b>Phases passives</b> (hachurées) · c'est la pâte, le froid ou le temps qui travaille : profites-en pour avancer un autre produit.</div><div class="gb">${PH.filter(p=>p.g==='p').map(b).join('')}<button data-k="" aria-pressed="${active===''}"><span class="sw er"></span>Gomme</button></div></div>`+
+  `<div class="grp"><div class="gh"><b>Phases passives</b> (hachurées) · c'est la pâte, le froid ou le temps qui travaille : profites-en pour avancer un autre produit.</div><div class="gb">${PH.filter(p=>p.g==='p').map(b).join('')}</div></div>`+
+  `<div class="grp"><div class="gh"><b>Outils de l'organigramme</b></div><div class="gb"><button data-k="" aria-pressed="${active===''}" title="Effacer des cases"><span class="sw er"></span>Gomme</button></div></div>`+
   `<p class="desc">${active&&PHM[active]?'<b>'+esc(PHM[active].n)+'</b> : '+esc(PHM[active].d):'<b>Gomme</b> : efface les cases.'}</p>`;
 }
 pal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;active=b.dataset.k;renderPal()});
