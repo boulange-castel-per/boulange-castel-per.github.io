@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><script src="../../assets/acces.js?v=1" data-classe="1re"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une journée au fournil · Première</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap">
+<style>
+:root{--bg:#F3F1EE;--ink:#1C1F22;--soft:#5E636A;--line:#DCD8D2;--slate:#23282D;--cu:#B8743A;--ok:#2F6B4F;--ko:#A1362A;--blue:#2C6E9B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+.top{background:var(--slate);color:#EDEAE5}
+.top .in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top a{color:#B9B5AE;text-decoration:none;font-size:14px}.top a:hover{color:var(--cu)}
+.top h1{margin:0;font:400 24px 'DM Serif Display',serif;flex:1}
+.stat{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B9B5AE}.stat b{color:#F1E9DC;font-size:15px;letter-spacing:0}
+.tl{background:#2C3237;border-top:1px solid #383F46}
+.tl .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;overflow-x:auto}
+.tl span{flex:1;min-width:92px;padding:9px 8px;font-size:13px;font-weight:700;color:#8E9399;border-bottom:3px solid transparent;white-space:nowrap;text-align:center}
+.tl span.done{color:#C9C4BC;border-bottom-color:#5C6670}.tl span.cur{color:#fff;border-bottom-color:var(--cu)}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 60px}
+.kicker{color:var(--cu);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+h2.serif{font:400 34px/1.1 'DM Serif Display',serif;margin:6px 0 8px}
+.lead{color:var(--soft);max-width:780px;margin:0 0 18px}
+.btn{font:700 14px 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:3px;padding:13px 22px;cursor:pointer;background:var(--slate);color:#fff}
+.btn:hover{background:#383F46}.btn:disabled{background:#B8B4AD;cursor:not-allowed}.btn.cu{background:var(--cu)}.btn.cu:hover{background:#9E612E}
+.btn.ghost{background:transparent;color:var(--slate);border:1.5px solid var(--slate)}
+.panel{background:#fff;border-top:3px solid var(--cu);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);padding:24px 26px;border-radius:4px}
+.panel h3{margin:0 0 10px;font:400 23px 'DM Serif Display',serif}
+.panel ol{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.brief{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start}
+.scene.solo{grid-template-columns:1fr}
+.docwrap{position:sticky;top:16px}
+.cap{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+/* documents */
+.bul{background:#fff;border:1px solid #CFCAC1;box-shadow:0 4px 18px rgba(0,0,0,.08);font-size:14px}
+.bul .bh{border-bottom:3px double #9AA3AB;padding:14px 18px}
+.bul .bh b{display:block;font-size:15px;letter-spacing:.02em}
+.bul .bh small{color:var(--soft)}
+.bul table{width:100%;border-collapse:collapse}.bul th,.bul td{padding:8px 18px;text-align:left;border-bottom:1px solid #ECE8E2}
+.bul th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:#F7F6F3}
+.bul td:nth-child(2){font-weight:700;white-space:nowrap}.bul td:nth-child(3){color:var(--soft);white-space:nowrap}
+.bul .fn{padding:10px 18px;font-size:12px;color:var(--soft)}
+.postit{background:#FBE9A0;padding:26px 26px 30px;box-shadow:0 10px 24px rgba(0,0,0,.15);transform:rotate(-1.2deg);font:600 25px/1.3 'Caveat',cursive;color:#2B2A26;max-width:520px}
+.postit p{margin:0 0 8px}.postit .sig{text-align:right;margin-top:10px}
+.fiche{background:#fff;border:1px solid #CFCAC1;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.fiche .fh{background:var(--slate);color:#F1E9DC;padding:10px 16px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.fiche table{width:100%;border-collapse:collapse;font-size:15px}.fiche td{padding:10px 16px;border-bottom:1px solid #ECE8E2}
+.fiche td:last-child{text-align:right;font-weight:700}.fiche tr.q td:last-child{color:var(--cu);font-size:18px}
+.thermos{display:flex;justify-content:space-around;gap:10px;padding:16px 10px 8px;border-top:1px solid #ECE8E2}
+.thermos figure{margin:0;text-align:center;font-size:13px;color:var(--soft)}.thermos svg{width:54px;height:150px}
+.avis{background:#fff;border:1px solid #CFCAC1;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.avis .ah{background:var(--ko);color:#fff;padding:12px 18px;font-weight:700;letter-spacing:.14em;text-align:center}
+.avis .ab{padding:18px 22px;font-size:15px}.avis .ab p{margin:0 0 10px}.avis .big{font:400 24px/1.2 'DM Serif Display',serif;margin-bottom:12px}
+.avis .sig{color:var(--soft);font-size:13px;margin-top:14px}
+.btl{display:flex;justify-content:space-around;gap:10px;background:#fff;border:1px solid #CFCAC1;padding:18px 10px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.btl figure{margin:0;text-align:center;font-size:13px;font-weight:700;max-width:120px}.btl svg{width:80px;height:150px;display:block;margin:0 auto 6px}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:16px}
+.qq{background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05);padding:18px 20px;border-left:4px solid transparent}
+.qq.good{border-left-color:var(--ok)}.qq.bad{border-left-color:var(--ko)}
+.qq .qt{font-weight:700;margin-bottom:10px}
+.qq .aide{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;margin-bottom:6px;cursor:pointer;font-size:15px}
+.opt:hover{border-color:#B9B3AA}.opt input{margin-top:4px;accent-color:var(--slate)}
+.opt.right{border-color:var(--ok);background:#EEF5F0}.opt.wrong{border-color:var(--ko);background:#F8ECEA}
+.num{display:flex;align-items:center;gap:8px}.num input{width:110px;font:700 20px 'DM Sans';padding:8px 10px;border:1.5px solid var(--line);border-radius:3px}
+.num input:focus{outline:none;border-color:var(--cu)}
+.as{display:grid;grid-template-columns:1fr minmax(180px,240px);gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px solid #F0ECE6;font-size:15px}
+.as select{font:15px 'DM Sans';padding:8px;border:1.5px solid var(--line);border-radius:3px;background:#fff;width:100%}
+.as select.right{border-color:var(--ok)}.as select.wrong{border-color:var(--ko)}
+.fb{display:none;margin-top:12px;padding:10px 14px;background:#F7F6F3;font-size:15px}.fb.on{display:block}
+.fb b{display:block;margin-bottom:2px}.fb .ref{font-size:13px;color:var(--soft);margin-top:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+/* rapport */
+.rap{background:#fff;max-width:880px;margin:10px auto 0;padding:42px 50px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08);border-top:6px solid var(--slate)}
+.rap .hd{display:flex;justify-content:space-between;gap:20px;border-bottom:1.5px solid var(--ink);padding-bottom:16px;flex-wrap:wrap}
+.rap h2{margin:0;font:400 32px 'DM Serif Display',serif}.rap .meta{font-size:14px;color:var(--soft);text-align:right}
+.rap table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}.rap td{padding:9px 0;border-bottom:1px solid #ECE8E2}.rap td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.rap h4{margin:24px 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
+.rap ul{margin:0;padding-left:20px}.rap li{margin:5px 0}
+.note20{display:flex;align-items:center;gap:22px;margin-top:22px;padding:18px 22px;background:var(--bg);border-left:4px solid var(--cu)}
+.note20 .big{font:400 52px/1 'DM Serif Display',serif}
+.act{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+label.f{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px}
+input.f{font:16px 'DM Sans';padding:11px 12px;border:1.5px solid var(--line);border-radius:3px;width:100%}
+@media (max-width:860px){.brief,.scene{grid-template-columns:1fr}.docwrap{position:static}.rap{padding:26px 20px}.as{grid-template-columns:1fr}}
+@media print{.top,.tl,.act,#intro,#jeu,.envoi{display:none!important}body{background:#fff}.rap{box-shadow:none;margin:0;max-width:none}}
+</style></head>
+<body>
+<div class="top"><div class="in"><a href="./">← Première</a><h1>Une journée au fournil</h1><div class="stat">Points <b id="sPts">0</b></div></div></div>
+<div class="tl"><div class="in" id="tl"></div></div>
+
+<section id="intro" class="wrap">
+  <div class="kicker">S2.1.2 · L'eau · Mise en situation</div>
+  <h2 class="serif">Une journée au fournil, l'eau au cœur du métier</h2>
+  <p class="lead">Tu es en stage à la boulangerie Lambert, à Dijon (établissement fictif). De l'arrivée à 5 h jusqu'au service de midi, le chef te confie tout ce qui touche à l'eau : lire une analyse, régler un problème de pâte, calculer l'eau de coulage, réagir à une alerte. Chaque situation s'appuie sur un document à lire attentivement.</p>
+  <div class="brief">
+    <div class="panel"><h3>Comment ça marche</h3><ol>
+      <li><b>7 situations</b> se suivent dans la journée, plus un saut en juillet.</li>
+      <li>Lis le <b>document</b> à gauche (analyse, mot du chef, fiche…), puis réponds aux questions à droite.</li>
+      <li>Clique sur <b>« Valider »</b> : tu vois tout de suite ce qui est juste et pourquoi.</li>
+      <li>À la fin, ton <b>rapport de journée</b> donne ta note sur 20 et les points du cours à revoir. Tu l'envoies au prof.</li>
+    </ol><p style="margin:14px 0 0;color:var(--soft);font-size:15px">Garde une calculatrice à côté de toi : il y a deux calculs de température et un calcul de dureté.</p></div>
+    <div class="panel"><h3>Prêt ?</h3>
+      <label class="f" for="nom">Ton prénom et ton nom</label><input class="f" id="nom" autocomplete="off" placeholder="Prénom NOM">
+      <div style="margin-top:20px"><button class="btn cu" id="go">Commencer la journée</button></div></div>
+  </div>
+</section>
+
+<section id="jeu" class="wrap" hidden>
+  <div class="kicker" id="sK"></div><h2 class="serif" id="sT"></h2><p class="lead" id="sI"></p>
+  <div class="scene" id="scene"><div class="docwrap" id="doc"></div><div><div class="qs" id="qs"></div>
+    <div class="foot"><span id="sLeft"></span><span><button class="btn" id="valid">Valider</button> <button class="btn cu" id="next" hidden>Situation suivante</button></span></div></div></div>
+</section>
+
+<section id="fin" class="wrap" hidden></section>
+
+<script src="../../assets/envoi.js?v=2"></script>
+<script>// ===== « Une journée au fournil » — S2.1.2 L'eau (1re Bac Pro) =====
+// Types de questions : choix (une réponse), multi (plusieurs réponses exactes), nombre, assoc (associer chaque ligne)
+const SCENES = [
+ { h: '5h00', titre: 'L\'analyse de l\'eau du réseau', ic: 'doc',
+   intro: 'En arrivant, le chef te tend les derniers résultats du contrôle de l\'eau du réseau, affichés en mairie. Il veut ton avis avant de lancer la production.',
+   doc: { type: 'bulletin' },
+   qs: [
+    { id: 'pot', type: 'choix', q: 'D\'après ce bulletin, cette eau est-elle potable ?',
+      o: [['oui', 'Oui : aucun germe, paramètres sous les limites, limpide et sans odeur'], ['calc', 'Non : elle contient trop de calcium'], ['chlore', 'Non : elle contient du chlore']],
+      ok: 'oui', exp: 'Elle est potable : aucun germe pathogène, toutes les valeurs sont sous les limites, elle est limpide et sans odeur. Le calcium n\'est pas un critère de non-potabilité, et le chlore est ajouté exprès en faible quantité (chloration).', ref: 'Critères d\'une eau potable' },
+    { id: 'th', type: 'nombre', q: 'Calcule la dureté (TH) de cette eau, en degrés français.', unite: '°f', ok: 34, tol: 0,
+      aide: 'Rappel : 1 °f = 4 mg de calcium par litre.',
+      exp: '136 mg/L ÷ 4 = 34 °f.', ref: 'La dureté de l\'eau (TH)' },
+    { id: 'cl', type: 'choix', q: 'Comment qualifies-tu cette eau ?',
+      o: [['douce', 'Eau douce (moins de 15 °f)'], ['moy', 'Eau moyennement dure (15 à 30 °f)'], ['dure', 'Eau dure, calcaire (plus de 30 °f)']],
+      ok: 'dure', exp: 'Avec 34 °f, on dépasse 30 °f : c\'est une eau dure. L\'idéal en boulangerie se situe entre 15 et 30 °f.', ref: 'La dureté de l\'eau (TH)' },
+   ]},
+ { h: '6h30', titre: 'La pâte qui résiste', ic: 'note',
+   intro: 'Premières fournées. Le chef n\'est pas content et t\'a laissé un mot sur le plan de travail.',
+   doc: { type: 'postit', txt: ['Ma pâte de tradition est tenace ce matin, impossible à façonner correctement.', 'Le pain sort avec une croûte terne, sans brillant.', 'Même farine, même recette, mêmes temps.', 'L\'écran de l\'adoucisseur affiche : « Résine saturée — régénération nécessaire ».', 'Tu peux regarder ?'] },
+   qs: [
+    { id: 'csq', type: 'multi', q: 'Parmi ces défauts, lesquels s\'expliquent par une eau trop dure ? (deux réponses)',
+      o: [['ten', 'Pâte tenace, difficile à façonner'], ['ter', 'Croûte moins brillante'], ['col', 'Pâte collante qui s\'étale'], ['fer', 'Fermentation trop rapide']],
+      ok: ['ten', 'ter'], exp: 'Une eau trop dure donne une pâte tenace et élastique, difficile à façonner, et une croûte moins brillante. La pâte collante et la fermentation rapide sont les défauts d\'une eau trop douce.', ref: 'Impact du TH sur les pâtes' },
+    { id: 'act', type: 'choix', q: 'Quelle action proposes-tu au chef ?',
+      o: [['ado', 'Faire régénérer l\'adoucisseur et, en attendant, produire avec de l\'eau en bouteille'], ['lev', 'Augmenter la dose de levure pour compenser'], ['gaz', 'Passer à l\'eau minérale gazeuse'], ['rien', 'Ne rien changer : le calcaire n\'agit pas sur la pâte']],
+      ok: 'ado', exp: 'L\'adoucisseur retient le calcaire grâce à ses billes de résine. Saturé, il ne fait plus son travail. En attendant sa régénération, l\'eau en bouteille est la solution de dépannage.', ref: 'Solution : l\'adoucisseur' },
+   ]},
+ { h: '7h00', titre: 'L\'eau de coulage de la tradition', ic: 'thermo',
+   intro: 'Le chef te confie le pétrissage de la tradition. On est en décembre : le fournil est frais. Tu relèves les températures avant de couler.',
+   doc: { type: 'fiche', titre: 'Fiche de pétrissage — Baguette de tradition', lignes: [['Température de base (TB)', '60 °C'], ['Température de la farine', '16 °C'], ['Température du fournil', '19 °C'], ['Température de l\'eau à couler', '?']], thermos: [['Farine', 16], ['Fournil', 19]] },
+   qs: [
+    { id: 'te1', type: 'nombre', q: 'À quelle température dois-tu couler l\'eau ?', unite: '°C', ok: 25, tol: 0,
+      aide: 'T° eau = TB − T° farine − T° ambiance',
+      exp: '60 − 16 − 19 = 25 °C.', ref: 'La température de base' },
+    { id: 'err', type: 'choix', q: 'Un commis coule l\'eau à 15 °C sans calculer. Que va-t-il se passer ?',
+      o: [['froid', 'La pâte sera plus froide que prévu et la fermentation plus lente'], ['chaud', 'La pâte sera trop chaude et fermentera trop vite'], ['rien', 'Rien : seule la quantité d\'eau compte']],
+      ok: 'froid', exp: 'L\'eau de coulage sert justement à régler la température de la pâte en fin de pétrissage. 10 °C de moins dans l\'eau donnent une pâte plus froide, qui fermente plus lentement : tout le planning est décalé.', ref: 'La température de base' },
+   ]},
+ { h: '8h30', titre: 'Quelle eau pour quel usage ?', ic: 'bottle',
+   intro: 'Le livreur dépose plusieurs sortes d\'eau. Le chef te demande de ranger chaque usage avec l\'eau qui convient.',
+   doc: { type: 'bouteilles' },
+   qs: [
+    { id: 'use', type: 'assoc', q: 'Associe chaque fabrication à l\'eau qui convient.',
+      choix: [['res', 'Eau de distribution publique'], ['src', 'Eau de source'], ['gaz', 'Eau minérale gazeuse']],
+      l: [['Pétrissage des baguettes du jour', 'res'], ['Confiserie de luxe pour une commande spéciale', 'src'], ['Pâte à beignets bien légère', 'gaz'], ['Brioche de la production quotidienne', 'res']],
+      exp: 'L\'eau du réseau est l\'eau principale en boulangerie-pâtisserie. L\'eau de source est réservée à la pâtisserie fine et à la confiserie de luxe. L\'eau gazeuse, chargée en CO₂, allège les pâtes à beignets et les pâtes à frire.', ref: 'Les différents types d\'eau' },
+    { id: 'min', type: 'choix', q: 'Pourquoi l\'eau minérale naturelle est-elle rarement utilisée en production ?',
+      o: [['cout', 'Elle coûte trop cher pour les volumes d\'une boulangerie'], ['pot', 'Elle n\'est pas potable'], ['dure', 'Elle est toujours trop dure']],
+      ok: 'cout', exp: 'Sa composition est garantie et stable, mais son coût la réserve à de rares usages.', ref: 'Les différents types d\'eau' },
+   ]},
+ { h: '10h00', titre: 'L\'eau partout dans le fournil', ic: 'drop',
+   intro: 'Pendant le service, le chef te fait remarquer que l\'eau intervient à chaque poste. À toi de dire quel rôle elle joue.',
+   doc: { type: 'none' },
+   qs: [
+    { id: 'roles', type: 'assoc', q: 'Associe chaque situation au rôle de l\'eau.',
+      choix: [['hyd', 'Agent d\'hydratation'], ['cui', 'Agent de cuisson'], ['dev', 'Agent de développement'], ['sol', 'Agent solvant'], ['ref', 'Agent de refroidissement']],
+      l: [['Injecter de la vapeur à l\'enfournement des baguettes', 'cui'], ['Dissoudre le sel dans l\'eau de coulage avant de l\'incorporer', 'sol'], ['Faire tremper les raisins secs du pain aux raisins', 'hyd'], ['Apporter l\'humidité dont les levures ont besoin pour fermenter', 'dev'], ['Couler de l\'eau glacée dans le pétrin quand il fait chaud', 'ref']],
+      exp: 'Vapeur à l\'enfournement : cuisson (croûte brillante). Sel dissous : solvant. Raisins réhydratés : hydratation. Humidité pour les levures : développement. Eau glacée : refroidissement.', ref: 'Les 5 rôles de l\'eau' },
+   ]},
+ { h: '11h30', titre: 'Alerte sur le réseau', ic: 'alert',
+   intro: 'Un agent municipal dépose un avis à la boutique. Il reste deux fournées à lancer pour l\'après-midi.',
+   doc: { type: 'avis' },
+   qs: [
+    { id: 'crit', type: 'choix', q: 'Quel critère de potabilité n\'est plus respecté ?',
+      o: [['germ', 'L\'eau doit être exempte de germes pathogènes'], ['sels', 'L\'eau doit contenir des sels minéraux'], ['limp', 'L\'eau doit être limpide'], ['gout', 'L\'eau doit avoir bon goût']],
+      ok: 'germ', exp: 'Escherichia coli est une bactérie témoin de contamination fécale : l\'eau n\'est plus exempte de germes pathogènes, elle n\'est donc plus potable.', ref: 'Critères d\'une eau potable' },
+    { id: 'faire', type: 'multi', q: 'Que fais-tu ? (deux réponses)',
+      o: [['chef', 'Je préviens le chef tout de suite'], ['btl', 'La production continue avec de l\'eau en bouteille'], ['cuis', 'On continue avec l\'eau du robinet : la cuisson tue les germes'], ['coul', 'On garde l\'eau du robinet seulement pour l\'eau de coulage']],
+      ok: ['chef', 'btl'], exp: 'Une eau non potable ne doit pas entrer dans les fabrications, même si le produit est cuit ensuite. On alerte le chef et on passe à l\'eau en bouteille jusqu\'à la levée de l\'alerte.', ref: 'Détecter une eau non conforme (C3.8)' },
+    { id: 'chlo', type: 'choix', q: 'En temps normal, quelle étape du traitement maintient la qualité bactériologique de l\'eau jusqu\'au robinet ?',
+      o: [['chl', 'La chloration'], ['ozo', 'L\'ozonation'], ['cha', 'La filtration sur charbon actif'], ['dec', 'La décantation']],
+      ok: 'chl', exp: 'L\'ozonation détruit les germes à l\'usine, mais c\'est la faible quantité de chlore ajoutée à la fin qui protège l\'eau dans les tuyaux jusqu\'au robinet.', ref: 'De la rivière au robinet' },
+   ]},
+ { h: 'Juillet', titre: 'Six mois plus tard : la canicule', ic: 'sun',
+   intro: 'Même boulangerie, en plein mois de juillet. Il fait déjà très chaud au fournil à 7 h. Tu dois pétrir la tradition.',
+   doc: { type: 'fiche', titre: 'Fiche de pétrissage — Baguette de tradition', lignes: [['Température de base (TB)', '60 °C'], ['Température de la farine', '26 °C'], ['Température du fournil', '30 °C'], ['Température de l\'eau du robinet', '17 °C'], ['Température de l\'eau à couler', '?']], thermos: [['Farine', 26], ['Fournil', 30], ['Robinet', 17]] },
+   qs: [
+    { id: 'te2', type: 'nombre', q: 'À quelle température dois-tu couler l\'eau ?', unite: '°C', ok: 4, tol: 0,
+      aide: 'T° eau = TB − T° farine − T° ambiance',
+      exp: '60 − 26 − 30 = 4 °C.', ref: 'La température de base' },
+    { id: 'gla', type: 'choix', q: 'L\'eau du robinet sort à 17 °C. Comment fais-tu ?',
+      o: [['glace', 'Je refroidis l\'eau avec de la glace ou de l\'eau glacée pour atteindre 4 °C'], ['long', 'Je coule à 17 °C et je pétris plus longtemps'], ['tb', 'Je change la température de base pour tomber sur 17 °C'], ['sel', 'Je coule à 17 °C et je mets plus de sel']],
+      ok: 'glace', exp: 'C\'est le rôle de refroidissement de l\'eau : l\'eau glacée abaisse la température de la pâte. Pétrir plus longtemps la réchaufferait encore, et la TB fait partie de la méthode : on ne la change pas pour arranger le calcul.', ref: 'Agent de refroidissement' },
+   ]},
+];
+</script>
+<script>const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ptsMax = q => q.type === 'assoc' ? q.l.length : 2;
+const MAX = SCENES.reduce((a, s) => a + s.qs.reduce((b, q) => b + ptsMax(q), 0), 0);
+const R = {}; // id -> {pts, max, ok, rep}
+let si = 0;
+
+function thermo(label, t) {
+  const h = Math.max(4, Math.min(100, t / 40 * 100)), y = 112 - h;
+  const ticks = [0, 10, 20, 30, 40].map(v => { const yy = 112 - v / 40 * 100; return `<line x1="34" x2="40" y1="${yy}" y2="${yy}" stroke="#9AA3AB"/><text x="43" y="${yy + 3}" font-size="8" fill="#5E636A">${v}</text>`; }).join('');
+  return `<figure><svg viewBox="0 0 60 150" aria-hidden="true"><rect x="20" y="8" width="12" height="110" rx="6" fill="#F3F1EE" stroke="#9AA3AB"/><rect x="23" y="${y}" width="6" height="${h + 6}" fill="#C0392B"/><circle cx="26" cy="128" r="11" fill="#C0392B" stroke="#9AA3AB"/>${ticks}</svg><b style="color:#1C1F22;font-size:16px">${t} °C</b><br>${esc(label)}</figure>`;
+}
+function bottle(label, col, cap, bubbles) {
+  const b = bubbles ? [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${30 + (i % 3) * 10}" cy="${70 + i * 9}" r="${2 + (i % 2)}" fill="#fff" opacity=".8"/>`).join('') : '';
+  return `<figure><svg viewBox="0 0 80 150" aria-hidden="true"><rect x="33" y="6" width="14" height="10" rx="2" fill="${cap}"/><path d="M34 16h12v10c10 6 14 12 14 22v88a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V48c0-10 4-16 14-22z" fill="${col}" stroke="#7E8A94"/><rect x="20" y="70" width="40" height="34" fill="#fff" opacity=".85"/>${b}</svg>${esc(label)}</figure>`;
+}
+function tap() {
+  return `<figure><svg viewBox="0 0 80 150" aria-hidden="true"><rect x="8" y="30" width="44" height="14" rx="3" fill="#9AA3AB"/><rect x="44" y="30" width="12" height="34" rx="3" fill="#9AA3AB"/><rect x="22" y="18" width="16" height="12" rx="2" fill="#7E8A94"/><path d="M50 70c0 6-4 10 0 16s4 10 0 16" stroke="#5DADE2" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="34" y="108" width="34" height="34" rx="3" fill="#D6EAF8" stroke="#7E8A94"/></svg>Eau du réseau</figure>`;
+}
+function docHTML(d) {
+  if (d.type === 'bulletin') return `<div class="cap">Document affiché en mairie</div><div class="bul"><div class="bh"><b>Contrôle sanitaire de l'eau destinée à la consommation humaine</b><small>Unité de distribution : Dijon centre · Prélèvement du 9 décembre · Exemple pédagogique, valeurs fictives</small></div>
+   <table><tr><th>Paramètre</th><th>Résultat</th><th>Limite de qualité</th></tr>
+   <tr><td>Bactéries coliformes</td><td>0 /100 mL</td><td>0 /100 mL</td></tr>
+   <tr><td>Escherichia coli</td><td>0 /100 mL</td><td>0 /100 mL</td></tr>
+   <tr><td>Entérocoques</td><td>0 /100 mL</td><td>0 /100 mL</td></tr>
+   <tr><td>Turbidité</td><td>0,4 NFU</td><td>1 NFU</td></tr>
+   <tr><td>Nitrates</td><td>18 mg/L</td><td>50 mg/L</td></tr>
+   <tr><td>Chlore libre</td><td>0,2 mg/L</td><td>—</td></tr>
+   <tr><td>Aspect, odeur, saveur</td><td>Normaux</td><td>—</td></tr>
+   <tr><td>Calcium et magnésium, exprimés en calcium</td><td>136 mg/L</td><td>—</td></tr></table>
+   <div class="fn">NFU : unité de mesure de la turbidité (trouble de l'eau).</div></div>`;
+  if (d.type === 'postit') return `<div class="cap">Mot laissé par le chef</div><div class="postit">${d.txt.map(t => `<p>${esc(t)}</p>`).join('')}<div class="sig">Le chef</div></div>`;
+  if (d.type === 'fiche') return `<div class="cap">Fiche de production</div><div class="fiche"><div class="fh">${esc(d.titre)}</div><table>${d.lignes.map(([a, b]) => `<tr class="${b === '?' ? 'q' : ''}"><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table><div class="thermos">${d.thermos.map(([l, t]) => thermo(l, t)).join('')}</div></div>`;
+  if (d.type === 'bouteilles') return `<div class="cap">La livraison du jour</div><div class="btl">${tap()}${bottle('Eau de source', '#D6EAF8', '#2C6E9B', false)}${bottle('Eau minérale naturelle', '#E8F1F8', '#5C6670', false)}${bottle('Eau minérale gazeuse', '#D5ECE0', '#2F6B4F', true)}</div>`;
+  if (d.type === 'avis') return `<div class="cap">Avis déposé en boutique</div><div class="avis"><div class="ah">AVIS À LA POPULATION</div><div class="ab"><div class="big">Eau du robinet non potable jusqu'à nouvel ordre</div><p>Les analyses réalisées ce matin sur le réseau de votre quartier ont mis en évidence la présence de bactéries <b>Escherichia coli</b>.</p><p>L'eau du robinet ne doit pas être bue ni utilisée pour préparer des aliments. Utilisez de l'eau en bouteille.</p><p>Un nouvel avis vous informera de la levée de cette mesure.</p><div class="sig">La mairie · avis fictif, exemple pédagogique</div></div></div>`;
+  return '';
+}
+function qHTML(q, k) {
+  let h = `<div class="qq" id="q-${q.id}"><div class="qt">${k + 1}. ${esc(q.q)}</div>`;
+  if (q.aide) h += `<div class="aide">${esc(q.aide)}</div>`;
+  if (q.type === 'choix' || q.type === 'multi') h += q.o.map(([v, t]) => `<label class="opt" data-v="${v}"><input type="${q.type === 'choix' ? 'radio' : 'checkbox'}" name="${q.id}" value="${v}"><span>${esc(t)}</span></label>`).join('');
+  if (q.type === 'nombre') h += `<div class="num"><input type="text" inputmode="decimal" id="n-${q.id}" aria-label="Ta réponse"> <b>${esc(q.unite)}</b></div>`;
+  if (q.type === 'assoc') h += q.l.map(([t], i) => `<div class="as"><span>${esc(t)}</span><select id="a-${q.id}-${i}"><option value="">Choisir…</option>${q.choix.map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join('')}</select></div>`).join('');
+  return h + `<div class="fb" id="f-${q.id}"></div></div>`;
+}
+function renderTL() {
+  $('#tl').innerHTML = SCENES.map((s, k) => `<span class="${k < si ? 'done' : k === si ? 'cur' : ''}">${esc(s.h)}</span>`).join('') + `<span class="${si >= SCENES.length ? 'cur' : ''}">Rapport</span>`;
+}
+function show() {
+  const S = SCENES[si];
+  $('#intro').hidden = true; $('#fin').hidden = true; $('#jeu').hidden = false;
+  $('#sK').textContent = `Situation ${si + 1} sur ${SCENES.length} · ${S.h}`; $('#sT').textContent = S.titre; $('#sI').textContent = S.intro;
+  const d = docHTML(S.doc); $('#doc').innerHTML = d; $('#scene').classList.toggle('solo', !d); $('#doc').hidden = !d;
+  $('#qs').innerHTML = S.qs.map(qHTML).join('');
+  $('#valid').hidden = false; $('#next').hidden = true;
+  $('#next').textContent = si === SCENES.length - 1 ? 'Voir mon rapport de journée' : 'Situation suivante';
+  $('#sLeft').textContent = 'Réponds à toutes les questions, puis valide.';
+  renderTL(); window.scrollTo(0, 0);
+}
+function lire(q) {
+  if (q.type === 'choix') { const c = document.querySelector(`input[name="${q.id}"]:checked`); return c ? c.value : null; }
+  if (q.type === 'multi') { const c = [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x => x.value); return c.length ? c : null; }
+  if (q.type === 'nombre') { const v = $('#n-' + q.id).value.trim().replace(',', '.').replace(/[^0-9.\-]/g, ''); return v === '' || isNaN(+v) ? null : +v; }
+  if (q.type === 'assoc') { const v = q.l.map((_, i) => $(`#a-${q.id}-${i}`).value); return v.every(x => x) ? v : null; }
+}
+$('#valid').onclick = () => {
+  const S = SCENES[si], reps = S.qs.map(lire);
+  if (reps.some(r => r === null)) { $('#sLeft').textContent = 'Il manque au moins une réponse.'; $('#sLeft').style.color = 'var(--ko)'; return; }
+  $('#sLeft').style.color = '';
+  S.qs.forEach((q, k) => {
+    const r = reps[k], box = $('#q-' + q.id), fb = $('#f-' + q.id); let pts = 0, max = ptsMax(q), titre;
+    box.querySelectorAll('input,select').forEach(e => e.disabled = true);
+    if (q.type === 'choix') { pts = r === q.ok ? 2 : 0; box.querySelectorAll('.opt').forEach(o => { if (o.dataset.v === q.ok) o.classList.add('right'); else if (o.dataset.v === r) o.classList.add('wrong'); }); }
+    if (q.type === 'multi') { const good = r.length === q.ok.length && q.ok.every(v => r.includes(v)); pts = good ? 2 : 0; box.querySelectorAll('.opt').forEach(o => { if (q.ok.includes(o.dataset.v)) o.classList.add('right'); else if (r.includes(o.dataset.v)) o.classList.add('wrong'); }); }
+    if (q.type === 'nombre') { pts = Math.abs(r - q.ok) <= q.tol ? 2 : 0; }
+    if (q.type === 'assoc') { q.l.forEach(([, v], i) => { const s = $(`#a-${q.id}-${i}`); s.classList.add(r[i] === v ? 'right' : 'wrong'); if (r[i] === v) pts++; }); }
+    titre = pts === max ? 'Juste.' : pts > 0 ? `En partie juste (${pts} sur ${max}).` : 'Pas tout à fait.';
+    if (q.type === 'nombre' && pts !== max) titre += ` La bonne réponse est ${String(q.ok).replace('.', ',')} ${q.unite}.`;
+    if (q.type === 'assoc' && pts !== max) titre += ' La réponse attendue est indiquée sous chaque erreur.';
+    if (q.type === 'assoc') q.l.forEach(([, v], i) => { const s = $(`#a-${q.id}-${i}`); if (s.value !== v) s.previousElementSibling.insertAdjacentHTML('beforeend', `<br><small style="color:var(--ok);font-weight:700">Réponse attendue : ${esc(q.choix.find(c => c[0] === v)[1])}</small>`); });
+    box.classList.add(pts === max ? 'good' : 'bad');
+    fb.innerHTML = `<b>${esc(titre)}</b>${esc(q.exp)}<div class="ref">Cours : ${esc(q.ref)}</div>`; fb.classList.add('on');
+    R[q.id] = { pts, max, ref: q.ref, scene: S.titre };
+  });
+  $('#sPts').textContent = Object.values(R).reduce((a, x) => a + x.pts, 0) + ' / ' + MAX;
+  $('#valid').hidden = true; $('#next').hidden = false; $('#sLeft').textContent = '';
+};
+$('#next').onclick = () => { si++; if (si < SCENES.length) show(); else fin(); };
+$('#go').onclick = async () => { try { await document.fonts.ready; } catch (e) { } show(); };
+
+function fin() {
+  $('#jeu').hidden = true; const F = $('#fin'); F.hidden = false; renderTL();
+  const pts = Object.values(R).reduce((a, x) => a + x.pts, 0), n20 = Math.round(pts / MAX * 200) / 10;
+  const app = n20 >= 17 ? 'Journée maîtrisée : tu gères l\'eau comme un professionnel.' : n20 >= 13 ? 'Bonne journée : quelques points à reprendre.' : n20 >= 9 ? 'Journée difficile : revois les points ci-dessous avant l\'évaluation.' : 'Journée à refaire : reprends le cours S2.1.2.';
+  const nom = $('#nom').value.trim() || '—', d = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const lignes = SCENES.map(s => { const p = s.qs.reduce((a, q) => a + (R[q.id]?.pts || 0), 0), m = s.qs.reduce((a, q) => a + ptsMax(q), 0); return [s.h + ' · ' + s.titre, p, m]; });
+  const refs = [...new Set(Object.values(R).filter(x => x.pts < x.max).map(x => x.ref))];
+  F.innerHTML = `<div class="rap"><div class="hd"><div><div class="kicker">S2.1.2 · L'eau</div><h2>Rapport de journée</h2></div><div class="meta">Boulangerie Lambert (fictive), Dijon<br>${d}<br>Stagiaire : <b>${esc(nom)}</b></div></div>
+   <table>${lignes.map(([t, p, m]) => `<tr><td>${esc(t)}</td><td>${p} / ${m}</td></tr>`).join('')}</table>
+   <div class="note20"><div class="big">${String(n20).replace('.', ',')}<span style="font-size:24px"> / 20</span></div><div><b>${pts} points sur ${MAX}</b><br>${esc(app)}</div></div>
+   ${refs.length ? `<h4>Points du cours à revoir</h4><ul>${refs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<h4>Points du cours à revoir</h4><p>Aucun : tout est maîtrisé.</p>'}
+  </div><div class="act" id="act"><button class="btn cu" onclick="window.print()">Imprimer ou enregistrer en PDF</button><button class="btn ghost" id="again">Recommencer la journée</button></div>`;
+  envoiBloc(F, { nom: nom === '—' ? '' : nom, jeu: 'Une journée au fournil (eau)', classe: '1re', resultat: `${String(n20).replace('.', ',')} / 20 (${pts} / ${MAX} points)`,
+    detail: lignes.map(([t, p, m]) => `${t} : ${p}/${m}`).join('\n') + (refs.length ? '\n\nÀ revoir :\n' + refs.map(r => '- ' + r).join('\n') : '') }, $('#act'));
+  $('#again').onclick = () => { for (const k in R) delete R[k]; si = 0; $('#sPts').textContent = '0'; show(); };
+  window.scrollTo(0, 0);
+}
+renderTL();
+</script>
+</body></html>
