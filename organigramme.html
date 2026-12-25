@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="assets/acces.js?v=1" data-classe="1re"></script>
+<title>Organigramme TP 1re</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, clair, direct — un outil d'élève, pas une affiche
+   IDEA: le tableau de planning accroché au mur du fournil, rempli case par case
+   PICTURE: la grille horaire elle-même, colorée par étape de panification
+   COLOUR and TYPE: bandeau croûte brune, fond farine blanc, rouge four pour la cuisson; Barlow Condensed + Barlow
+   LAYOUT: bandeau titre, palette d'étapes, grille défilante à colonne produit fixe, actions dessous */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110d);--ink:light-dark(#22170f,#f3ece4);--mut:light-dark(#6d6158,#b3a79c);--line:light-dark(#e6ded5,#3a2f27);--line2:light-dark(#b9ab9e,#6a5a4c);--cell:light-dark(#faf7f3,#211a14);--band:#3a2416;--warn:#b3261e;--panel:light-dark(#f6f1eb,#1e1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+header.band{background:var(--band);color:#fbf4ea;padding-bottom:22px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:#e2cdb5;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px}
+.meta label{display:flex;flex-direction:column;font-size:13px;color:#e2cdb5;gap:3px}
+.meta input{font:16px Barlow,sans-serif;padding:8px 10px;border-radius:6px;border:1px solid #6b4a33;background:#2a190e;color:#fbf4ea;min-height:44px;width:200px}
+.meta input.s{width:110px}
+.how{margin:0 0 14px;color:var(--mut);font-size:15px}
+.how b{color:var(--ink)}
+.pal{margin-bottom:16px}.grp{margin-bottom:12px}.gh{font-size:14px;color:var(--mut);margin:0 0 6px}.gh b{color:var(--ink);text-transform:uppercase;letter-spacing:.06em;font-size:13px}.gb{display:flex;flex-wrap:wrap;gap:8px}.desc{margin:4px 0 0;font-size:15px;color:var(--mut)}.desc b{color:var(--ink)}
+.c.conf{box-shadow:inset 0 0 0 2px #b3261e}#alertes .al{margin:6px 0;padding:8px 12px;border-left:4px solid #b3261e;background:light-dark(#fbecea,#3a1d1a);font-weight:600}#alertes .ok{color:var(--mut);margin:6px 0}
+#bilan{margin-top:14px}#bilan table{border-collapse:collapse;font-size:15px}#bilan td,#bilan th{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--line)}#bilan th{font-size:13px;color:var(--mut);font-weight:600}
+.pal button{display:flex;align-items:center;gap:8px;font:500 15px Barlow,sans-serif;padding:8px 12px 8px 8px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pal button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.sw{width:22px;height:22px;border-radius:5px;flex:none}
+.sw.er{background:repeating-linear-gradient(45deg,var(--line2) 0 3px,transparent 3px 7px);border:1px solid var(--line2)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;user-select:none}
+th,td{padding:0}
+thead th{font:600 13px Barlow,sans-serif;color:var(--mut);background:var(--bg);height:28px;text-align:left;white-space:nowrap}
+thead th.day{font:700 17px "Barlow Condensed",sans-serif;color:var(--ink);padding:6px 8px;border-bottom:1px solid var(--line)}
+thead th.hr{padding-left:3px;border-left:1px solid transparent}
+thead th.hr.h0{border-left-color:var(--line2)}
+th.nm{position:sticky;left:0;z-index:2;background:var(--bg);width:250px;min-width:250px;border-right:2px solid var(--line2);padding:4px 6px;text-align:left}
+thead th.nm{font:700 15px Barlow,sans-serif;color:var(--ink)}
+th.nh{width:58px;min-width:58px;text-align:center;font:700 15px "Barlow Condensed",sans-serif;color:var(--ink);border-left:2px solid var(--line2);border-right:2px solid var(--line2)}
+.rowname{display:flex;gap:4px;align-items:center}
+.rowname input{flex:1;font:500 15px Barlow,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--cell);color:var(--ink);min-height:40px;width:100%}
+.del{flex:none;width:32px;height:40px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;border-radius:6px}
+.del:hover{color:var(--warn);background:var(--panel)}
+td{border-bottom:1px solid var(--line)}
+.c{display:block;width:32px;height:44px;border:0;border-left:1px solid var(--line);background:var(--cell);cursor:pointer;padding:0}
+.c.h0{border-left:1px solid var(--line2)}
+.c.nt{width:58px;border-left:2px solid var(--line2);border-right:2px solid var(--line2);background-image:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}
+.c:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.c:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e07a1f;outline-offset:1px}
+tfoot th.nm{font:600 14px Barlow,sans-serif;color:var(--mut)}
+tfoot td{height:30px;text-align:center;font:600 13px Barlow,sans-serif;color:var(--mut);border-left:1px solid var(--line);background:var(--panel)}
+tfoot td.over{background:var(--warn);color:#fff}
+tfoot td.nt{border-left:2px solid var(--line2);border-right:2px solid var(--line2)}
+.c.hb{background-image:repeating-linear-gradient(45deg,transparent 0 5px,var(--line2) 5px 6px)}
+tfoot td.hab{background:var(--band);color:#fbf4ea}
+.caps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 0;font-size:15px;color:var(--mut);align-items:center}
+.caps input{width:64px;font:16px Barlow,sans-serif;padding:6px 8px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--cell);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts button{font:600 16px Barlow,sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.acts button.pri{background:var(--band);border-color:var(--band);color:#fbf4ea}
+.acts button.danger.arm{background:var(--warn);border-color:var(--warn);color:#fff}
+#out{display:none;margin-top:16px}
+#out textarea{width:100%;min-height:200px;font:15px/1.5 Barlow,sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+#printwrap{display:none}
+@media print{@page{size:A4 landscape;margin:8mm}body>*{display:none!important}body>#printwrap{display:block!important}#printimg{width:100%;height:auto}}
+@media(max-width:600px){th.nm{width:140px;min-width:140px}.meta input{width:100%}.meta label{flex:1 1 140px}}
+.backlink{display:inline-block;margin-bottom:10px;color:#e2cdb5;text-decoration:none;font-size:15px}.backlink:hover{color:#fbf4ea;text-decoration:underline}
+@media print{.backlink{display:none}}
+#vue{margin:0 0 16px;padding:12px 16px;border-left:4px solid #b3261e;background:light-dark(#fbecea,#3a1d1a);font-weight:600}
+.c.fx{cursor:not-allowed;background-color:var(--line)}
+tfoot td.arr{background:#6d6158;color:#fbf4ea;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<header class="band">
+  <a class="backlink" id="back" href="tp/">← Travaux pratiques</a>
+  <h1>Organigramme de production</h1>
+  <p class="sub">TP boulangerie — 1re Bac Pro · mardi 12h30–18h · mercredi 8h–12h30</p>
+  <div class="meta">
+    <label>Nom(s) <input id="m-nom" placeholder="Prénom NOM"></label>
+    <label>Date du mardi <input id="m-date" type="date" class="s" style="width:170px"></label>
+    <label>TP n° <input id="m-tp" class="s" inputmode="numeric"></label>
+  </div>
+</header>
+
+<main class="band">
+  <div id="vue" style="display:none"></div>
+  <p class="how"><b>1.</b> Choisis une étape · <b>2.</b> Clique sur les cases (ou glisse avec la souris) — <b>1 case = 15 min</b> · <b>3.</b> Écris ton nom en haut et clique sur « Envoyer au prof » (tu peux aussi télécharger l'image pour ton Padlet). Le premier quart d'heure du mardi (M) est réservé à la mise en place et le dernier quart d'heure de chaque journée (H) à l'habillage.</p>
+  <div class="pal" id="pal" role="toolbar" aria-label="Étapes"></div>
+
+  <div class="scroll">
+    <table id="grid">
+      <thead id="th"></thead>
+      <tbody id="tb"></tbody>
+      <tfoot id="tf"></tfoot>
+    </table>
+  </div>
+
+  <div id="alertes" aria-live="polite"></div>
+  <div id="bilan"></div>
+  <div class="acts">
+    <button id="send" class="pri">Envoyer au prof</button>
+    <button id="png" class="pri">Télécharger en image</button>
+    <button id="pdf" class="pri">Enregistrer en PDF</button>
+    <button id="copy">Copier le texte</button>
+    <button id="add">+ Ajouter une ligne</button>
+    <button id="ex">Charger l'exemple</button>
+    <button id="clr" class="danger">Tout effacer</button>
+  </div>
+  <div id="imgout" style="display:none;margin-top:16px">
+    <p class="note" id="imgnote"></p>
+    <img id="imgprev" alt="Aperçu de ton organigramme" style="max-width:100%;border:1px solid var(--line);border-radius:8px">
+  </div>
+  <div id="out">
+    <textarea id="txt" readonly aria-label="Organigramme en texte"></textarea>
+    <p class="note" id="copied"></p>
+  </div>
+  <p class="note" id="sendmsg" aria-live="polite" style="font-weight:600"></p>
+  <p class="note" id="saved"></p>
+</main>
+<div id="printwrap"><img id="printimg" alt=""></div>
+
+<script>
+{
+const PH=[
+  {k:'mep',g:'a',n:'Pesée',c:'#9aa0a6',d:'Peser toutes les matières premières de la recette.'},
+  {k:'mpl',g:'a',n:'Mise en place (traiteur, dorure, matériel…)',c:'#cfd3d8',d:'Préparer garnitures, dorure, plaques et matériel avant d’en avoir besoin.'},
+  {k:'pet',g:'a',n:'Pétrissage',c:'#2b6cb0',d:'Mélanger puis pétrir au pétrin en surveillant la température de pâte. Le pétrin tourne : tu peux faire une autre tâche à côté.'},
+  {k:'rab',g:'a',n:'Rabat',c:'#a86b00',d:'Rabattre la pâte pour lui redonner de la force pendant le pointage.'},
+  {k:'div',g:'a',n:'Division, détaillage',c:'#8e5bd0',d:'Diviser et peser les pâtons, ou détailler les pièces dans une abaisse.'},
+  {k:'ens',g:'a',n:'Ensachage, beurrage',c:'#0b5d55',d:'Enfermer le beurre de tourage dans la détrempe.'},
+  {k:'tou',g:'a',n:'Tourage',c:'#0f9d8a',d:'Donner les tours (simples, doubles) à la pâte feuilletée.'},
+  {k:'fac',g:'a',n:'Façonnage',c:'#e07a1f',d:'Donner aux pâtons leur forme définitive.'},
+  {k:'cui',g:'a',n:'Cuisson',c:'#b3261e',d:'Enfourner, surveiller la cuisson, défourner.'},
+  {k:'fin',g:'a',n:'Finition, décor',c:'#8d2f5e',d:'Garnir, glacer, décorer, mettre en valeur les produits.'},
+  {k:'net',g:'a',n:'Nettoyage, rangement',c:'#3d4451',d:'Nettoyer et ranger son poste et le matériel.'},
+  {k:'aut',g:'p',n:'Autolyse',c:'#d8c59a',d:'Repos du mélange farine + eau, avant d’ajouter le sel et la levure puis de pétrir : la farine s’hydrate et le réseau de gluten commence à se former.'},
+  {k:'poi',g:'p',n:'Pointage à T° ambiante',c:'#e3b505',d:'Première fermentation de la pâte en masse, à température ambiante.'},
+  {k:'pfr',g:'p',n:'Pointage au froid',c:'#8fd3ea',d:'Fermentation en masse ralentie par le froid (bac au réfrigérateur).'},
+  {k:'det',g:'p',n:'Détente',c:'#c9b3f0',d:'Repos des pâtons entre la division et le façonnage : le gluten se relâche.'},
+  {k:'app',g:'p',n:'Apprêt',c:'#e98ab4',d:'Dernière fermentation des pièces façonnées avant cuisson.'},
+  {k:'fro',g:'p',n:'Pousse contrôlée (froid)',c:'#7cb342',d:'Fermentation des pièces façonnées en chambre de pousse programmée.'},
+  {k:'res',g:'p',n:'Ressuage',c:'#8a6a4f',d:'Refroidissement après cuisson : la vapeur d’eau s’échappe de la mie.'}
+];
+const ACT=new Set(PH.filter(p=>p.g==='a').map(p=>p.k));
+const PHM=Object.fromEntries(PH.map(p=>[p.k,p]));
+const st=document.createElement('style');
+st.textContent=PH.map(p=>{const bg=p.g==='a'?p.c:`repeating-linear-gradient(135deg,${p.c} 0 6px,color-mix(in srgb,${p.c} 45%,#fff) 6px 10px)`;return `.c[data-p=${p.k}]{background:${bg}}.sw.${p.k}{background:${bg}}`}).join('');
+document.head.appendChild(st);
+
+const SLOTS=[];
+for(let i=0;i<22;i++)SLOTS.push({d:'ma',m:12*60+30+i*15,hab:i===21,arr:i===0});
+SLOTS.push({d:'nuit'});
+for(let i=0;i<18;i++)SLOTS.push({d:'me',m:8*60+i*15,hab:i===17});
+const NMA=22,NME=18;
+const fmt=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TPDEF={"rentree": {"n": "Rentrée", "t": "Rentrée — Découverte et révisions", "rows": ["Révision pain de mie", "Viennoiserie classique", "Fabrication du levain chef", "Nettoyage du poste"]}, "tp30": {"n": "30", "t": "TP 30 — Fête du Pain", "rows": ["Tradition (pointage retardé)", "Campagne", "Pâte levée, pain au lait", "PLF, croissants", "Pain semi-complet sur levain liquide", "Préfou garni", "Nettoyage du poste"]}, "tp31": {"n": "31", "t": "TP 31 — Gamme automnale", "rows": ["Tradition sur poolish", "Campagne aux noix", "PLF, couques", "Pain à la bière sur levain liquide", "Pâte à pain party (fantôme / cheval)", "Nettoyage du poste"]}, "tp32": {"n": "32", "t": "TP 32 — Pains garnis et seigle", "rows": ["Tradition (pointage retardé)", "Campagne", "Pain de seigle sur levain", "PLF, croissants", "Nettoyage du poste"]}, "tp32a": {"n": "32A", "t": "TP 32A — Autonomie complète", "rows": ["Tradition (pointage retardé)", "Pain de campagne", "Pâte levée, brioche", "PLF, croissants", "Pain décoré", "Nettoyage du poste"]}, "tp33": {"n": "33", "t": "TP 33 — Céréales et snacking", "rows": ["Tradition (boulé/bloqué)", "Pain aux céréales", "PLF, couques", "Brioche pour la pâtisserie", "Focaccia garnie", "Tourte au seigle", "Nettoyage du poste"]}, "tp34": {"n": "34", "t": "TP 34 — Pains spéciaux et buns", "rows": ["Tradition (pointage retardé)", "Pain cacao", "Pain complet", "Pâte levée, brioche", "Pain maïs / bun", "Nettoyage du poste"]}, "tp36": {"n": "36", "t": "TP 36 — Grand TP de fin d'année", "rows": ["Tradition (boulé bloqué)", "Campagne", "Pain viennois", "PLF, croissants", "Bretzel et mauricette", "Snacking", "Pain décoré", "Nettoyage du poste"]}};
+const TPID=new URLSearchParams(location.search).get('tp'),TPC=TPDEF[TPID]||null;
+const KEY='organigramme-tp1-v4'+(TPC?'-'+TPID:'');
+
+function blank(){if(TPC){let nom='';try{nom=localStorage.getItem('eleve_nom')||''}catch(e){}return{meta:{nom,date:'',tp:TPC.n},rows:TPC.rows.map(n=>({n,c:{}}))}}return{meta:{nom:'',date:'',tp:''},rows:[0,1,2,3].map(i=>({n:['Pain de tradition (commande)','Recette 2','Recette 3','Recette 4'][i],c:{}}))}}
+function example(){
+  const S=blank();
+  const r=(n,spec)=>{const c={};spec.forEach(([p,a,b])=>{for(let i=a;i<=b;i++)c[i]=p});return{n,c}};
+  S.rows=[
+    r('Pain de tradition (commande)',[['mep',5,5],['pet',9,9],['pet',13,13],['poi',14,16],['rab',17,17],['pfr',18,22],['div',23,24],['det',25,25],['fac',26,27],['app',28,30],['cui',31,33],['res',34,35]]),
+    r('Croissants',[['mep',1,1],['pet',2,2],['poi',3,3],['pfr',4,4],['tou',5,5],['pfr',6,7],['tou',8,8],['pfr',9,10],['div',11,11],['fac',12,14],['fro',15,23],['cui',24,25],['res',26,27]]),
+    r('Brioche',[['mep',2,2],['pet',3,4],['poi',5,6],['rab',7,7],['poi',8,9],['rab',10,10],['pfr',11,18],['div',19,20],['pfr',21,27],['fac',28,29],['app',30,36],['cui',37,38],['res',39,39]]),
+    r('Pain de mie',[['mep',6,6],['pet',10,10],['poi',11,12],['pfr',13,14],['div',15,15],['det',16,16],['fac',17,18],['fro',19,24],['cui',25,26],['res',27,27]]),
+    r('Nettoyage du poste',[['net',20,20],['net',38,39]])
+  ];
+  return S;
+}
+
+let S, VUE=false;
+function pack(S){return{m:S.meta,r:S.rows.map(row=>{const g=[];let cur=null;Object.keys(row.c).map(Number).sort((a,b)=>a-b).forEach(i=>{const p=row.c[i];if(cur&&cur[0]===p&&cur[2]===i-1)cur[2]=i;else{cur=[p,i,i];g.push(cur)}});return[row.n,g]})}}
+function unpack(o){return{meta:o.m||{nom:'',date:'',tp:''},rows:(o.r||[]).map(([n,g])=>{const c={};g.forEach(([p,a,b])=>{for(let i=a;i<=b;i++)c[i]=p});return{n,c}})}}
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const hv=location.hash.match(/^#voir=(.+)$/);
+if(hv){try{S=unpack(JSON.parse(b64d(hv[1])));VUE=true}catch(e){S=null}}
+if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}}
+if(!S||!Array.isArray(S.rows))S=TPC?blank():example();
+S.rows.forEach(r=>{SLOTS.forEach((sl,i)=>{if(sl.arr)delete r.c[i]})});
+let active='pet';
+
+function save(){if(VUE)return;try{localStorage.setItem(KEY,JSON.stringify(S));document.getElementById('saved').textContent='Ton travail est enregistré sur cet appareil.'}catch(e){}}
+
+const pal=document.getElementById('pal');
+function renderPal(){
+  const b=p=>`<button data-k="${p.k}" aria-pressed="${active===p.k}" title="${esc(p.d)}"><span class="sw ${p.k}"></span>${p.n}</button>`;
+  pal.innerHTML=`<div class="grp"><div class="gh"><b>Phases actives</b> · c'est toi qui travailles. Deux peuvent se chevaucher (le pétrin tourne pendant que tu façonnes), jamais trois.</div><div class="gb">${PH.filter(p=>p.g==='a').map(b).join('')}</div></div>`+
+  `<div class="grp"><div class="gh"><b>Phases passives</b> (hachurées) · c'est la pâte, le froid ou le temps qui travaille : profites-en pour avancer un autre produit.</div><div class="gb">${PH.filter(p=>p.g==='p').map(b).join('')}</div></div>`+
+  `<div class="grp"><div class="gh"><b>Outils de l'organigramme</b></div><div class="gb"><button data-k="" aria-pressed="${active===''}" title="Effacer des cases"><span class="sw er"></span>Gomme</button></div></div>`+
+  `<p class="desc">${active&&PHM[active]?'<b>'+esc(PHM[active].n)+'</b> : '+esc(PHM[active].d):'<b>Gomme</b> : efface les cases.'}</p>`;
+}
+pal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;active=b.dataset.k;renderPal()});
+
+function renderHead(){
+  let r2='';
+  SLOTS.forEach(s=>{if(s.d!=='nuit')r2+=`<th class="hr${s.m%60===0?' h0':''}">${s.m%60===0?Math.floor(s.m/60)+'h':(s.m===750?'12h30':'')}</th>`});
+  document.getElementById('th').innerHTML=
+   `<tr><th class="nm" rowspan="2">Produit / tâche</th><th class="day" colspan="${NMA}">Mardi · 12h30 – 18h</th><th class="nh" rowspan="2">Nuit</th><th class="day" colspan="${NME}">Mercredi · 8h – 12h30</th></tr><tr>${r2}</tr>`;
+}
+function cellTitle(s,p){const t=s.d==='nuit'?'Nuit':(s.d==='ma'?'Mardi ':'Mercredi ')+fmt(s.m);return t+(p?' — '+PHM[p].n:'')}
+function renderBody(){
+  document.getElementById('tb').innerHTML=S.rows.map((row,r)=>
+    `<tr><th class="nm"><div class="rowname"><input data-r="${r}" value="${esc(row.n)}" title="${esc(row.n)}" aria-label="Nom de la ligne ${r+1}"><button class="del" data-r="${r}" aria-label="Supprimer la ligne" title="Supprimer la ligne">×</button></div></th>`+
+    SLOTS.map((s,i)=>{if(s.arr)return `<td><button class="c hb fx" disabled title="Mardi 12h30 — Mise en place d’arrivée (fixe)" aria-label="Mise en place d’arrivée, case fixe"></button></td>`;const p=row.c[i]||'';return `<td><button class="c${s.d==='nuit'?' nt':(s.m%60===0?' h0':'')+(s.hab?' hb':'')}" data-r="${r}" data-s="${i}" data-p="${p}" title="${esc(cellTitle(s,p))}"></button></td>`}).join('')+'</tr>'
+  ).join('');
+  renderFoot();
+}
+function slotName(i){const s=SLOTS[i];return s.d==='nuit'?'la nuit':(s.d==='ma'?'mardi ':'mercredi ')+fmt(s.m)}
+function hm(min){const h=Math.floor(min/60),m=min%60;return h?(h+'h'+(m?String(m).padStart(2,'0'):'')):m+' min'}
+function analyse(){
+  const conf=[];
+  SLOTS.forEach((s,i)=>{const a=S.rows.filter(r=>ACT.has(r.c[i])).map(r=>PHM[r.c[i]].n);
+    if(s.d==='nuit'?a.length>0:a.length>=3)conf.push({i,nuit:s.d==='nuit',a})});
+  const groups=[];conf.forEach(c=>{const g=groups[groups.length-1];if(g&&!c.nuit&&!g.nuit&&g.e===c.i-1&&SLOTS[c.i].d===SLOTS[g.s].d){g.e=c.i;c.a.forEach(x=>g.a.add(x))}else groups.push({s:c.i,e:c.i,nuit:c.nuit,a:new Set(c.a)})});
+  const msgs=groups.map(g=>g.nuit?'La nuit, personne n’est au labo : pas de phase active ('+[...g.a].join(', ')+').':
+    'Trop de tâches actives en même temps, '+(g.s===g.e?slotName(g.s):slotName(g.s)+' → '+fmt(SLOTS[g.e].m+15))+' : '+[...g.a].join(', ')+'.');
+  const bil=S.rows.map(r=>{let a=0,p=0,n=false;Object.entries(r.c).forEach(([i,k])=>{if(SLOTS[i].d==='nuit'){if(!ACT.has(k))n=true;return}if(ACT.has(k))a+=15;else p+=15});return{n:r.n,a,p,nuit:n}});
+  return{conf:new Set(conf.map(c=>c.i)),msgs,bil};
+}
+function renderChecks(){
+  const A=analyse();
+  document.querySelectorAll('#tb .c').forEach(b=>b.classList.toggle('conf',A.conf.has(+b.dataset.s)));
+  const al=document.getElementById('alertes');
+  const any=S.rows.some(r=>Object.keys(r.c).length);
+  al.innerHTML=A.msgs.length?A.msgs.map(m=>'<div class="al">'+esc(m)+'</div>').join(''):(any?'<p class="ok">Aucun conflit : jamais plus de 2 tâches actives en même temps.</p>':'');
+  const rows=A.bil.filter((b,i)=>Object.keys(S.rows[i].c).length);
+  document.getElementById('bilan').innerHTML=rows.length?'<table><tr><th>Produit / tâche</th><th>Temps actif</th><th>Temps passif</th></tr>'+rows.map(b=>`<tr><td>${esc(b.n||'Sans nom')}</td><td>${b.a?hm(b.a):'—'}</td><td>${b.p?hm(b.p):'—'}${b.nuit?' + la nuit':''}</td></tr>`).join('')+'</table>':'';
+}
+function renderFoot(){renderChecks();
+  document.getElementById('tf').innerHTML=`<tr><th class="nm">Temps fixes (M, H)</th>`+
+    SLOTS.map(s=>s.arr?`<td class="arr" title="Mise en place d’arrivée">M</td>`:`<td class="${s.d==='nuit'?'nt':''}${s.hab?' hab':''}"${s.hab?' title="Habillage — dernier quart d’heure"':''}>${s.hab?'H':''}</td>`).join('')+'</tr>';
+}
+
+const tb=document.getElementById('tb');
+let painting=false,paintVal=null,skipClick=false;
+function apply(btn,val){
+  const r=+btn.dataset.r,i=+btn.dataset.s,row=S.rows[r];if(SLOTS[i].arr)return;
+  if(val)row.c[i]=val;else delete row.c[i];
+  btn.dataset.p=val||'';btn.title=cellTitle(SLOTS[i],val);
+}
+tb.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.c');if(!b||e.pointerType!=='mouse'||e.button!==0)return;
+  e.preventDefault();skipClick=true;
+  paintVal=(active&&b.dataset.p===active)?null:(active||null);
+  apply(b,paintVal);painting=true;renderFoot();
+});
+tb.addEventListener('pointerover',e=>{if(!painting)return;const b=e.target.closest('.c');if(b){apply(b,paintVal);renderFoot()}});
+window.addEventListener('pointerup',()=>{if(painting){painting=false;save()}});
+tb.addEventListener('click',e=>{
+  const d=e.target.closest('.del');
+  if(d){S.rows.splice(+d.dataset.r,1);renderBody();save();return}
+  const b=e.target.closest('.c');if(!b)return;
+  if(skipClick){skipClick=false;return}
+  apply(b,(active&&b.dataset.p===active)?null:(active||null));renderFoot();save();
+});
+tb.addEventListener('input',e=>{const t=e.target;if(t.matches('input[data-r]')){S.rows[+t.dataset.r].n=t.value;save()}});
+
+const meta={nom:'m-nom',date:'m-date',tp:'m-tp'};
+Object.entries(meta).forEach(([k,id])=>{const el=document.getElementById(id);el.value=S.meta[k]||'';el.addEventListener('input',()=>{S.meta[k]=el.value;save()})});
+
+document.getElementById('add').addEventListener('click',()=>{S.rows.push({n:'Nouvelle ligne',c:{}});renderBody();save()});
+document.getElementById('ex').addEventListener('click',()=>{const m=S.meta;S=example();S.meta=m;renderBody();save()});
+const clr=document.getElementById('clr');let armT=null;
+clr.addEventListener('click',()=>{
+  if(!clr.classList.contains('arm')){clr.classList.add('arm');clr.textContent='Confirmer l’effacement';armT=setTimeout(()=>{clr.classList.remove('arm');clr.textContent='Tout effacer'},3500);return}
+  clearTimeout(armT);clr.classList.remove('arm');clr.textContent='Tout effacer';
+  const m=S.meta;S=blank();S.meta=m;renderBody();save();
+});
+
+function edge(i,end){
+  const s=SLOTS[i];
+  if(s.d==='nuit')return end?'fin de nuit':'nuit';
+  return (s.d==='ma'?'mar. ':'mer. ')+fmt(s.m+(end?15:0));
+}
+function summary(){
+  const m=S.meta;
+  let t=`ORGANIGRAMME — TP${m.tp?' n°'+m.tp:''}${m.date?' du '+new Date(m.date+'T12:00').toLocaleDateString('fr-FR'):''}\n${m.nom||'(nom)'}\n`;
+  S.rows.forEach(row=>{
+    const g=[];let cur=null;
+    SLOTS.forEach((_,i)=>{const v=row.c[i];if(v&&cur&&cur.p===v&&cur.e===i-1)cur.e=i;else if(v){cur={p:v,s:i,e:i};g.push(cur)}else cur=null});
+    t+=`\n▸ ${row.n||'Sans nom'}\n`+(g.length?g.map(x=>`  ${edge(x.s,false)} → ${edge(x.e,true)} : ${PHM[x.p].n}`).join('\n'):'  (vide)')+'\n';
+  });
+  t+='\nMise en place d’arrivée : mar. 12h30 → 12h45 · Habillage : mar. 17h45 → 18h00 · mer. 12h15 → 12h30\n';
+  const A=analyse();
+  t+='\nTEMPS ACTIF / PASSIF\n'+A.bil.filter(b=>b.a||b.p).map(b=>`  ${b.n||'Sans nom'} : actif ${b.a?hm(b.a):'0'} · passif ${b.p?hm(b.p):'0'}${b.nuit?' + nuit':''}`).join('\n')+'\n';
+  t+='\nALERTES\n'+(A.msgs.length?A.msgs.map(m=>'  ! '+m).join('\n'):'  Aucune')+'\n';
+  return t;
+}
+document.getElementById('copy').addEventListener('click',()=>{
+  const txt=summary(),ta=document.getElementById('txt'),msg=document.getElementById('copied');
+  document.getElementById('out').style.display='block';ta.value=txt;
+  const fail=()=>{ta.focus();ta.select();msg.textContent='Sélectionne le texte ci-dessus et copie-le (Ctrl+C ou appui long).'};
+  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Copié ! Colle-le dans ton post Padlet.'},fail)}catch(e){fail()}
+});
+
+const CODE={mep:'PS',mpl:'MP',pet:'PE',poi:'PA',rab:'RA',pfr:'PF',div:'DI',det:'DE',ens:'EB',tou:'TO',fac:'FA',app:'AP',fro:'PC',cui:'CU',res:'RE',net:'NE',fin:'FI',aut:'AU'};
+const DARK=new Set(['pet','rab','div','ens','tou','cui','res','net','fin']);
+function fit(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+async function makeCanvas(){
+  try{await document.fonts.ready}catch(e){}
+  const M=24,NW=230,CW=26,NWN=48,CH=30,TH=64,MH=34,DH=26,HH=44,LH=22,legCols=4;
+  const xs=[];let x=M+NW;SLOTS.forEach(s=>{xs.push(x);x+=s.d==='nuit'?NWN:CW});
+  const gridR=x,W=gridR+M,rows=S.rows,y0=M+TH+MH,gy=y0+DH+HH;
+  const legRows=Math.ceil(PH.length/legCols);
+  const H=gy+(rows.length+1)*CH+20+28+legRows*LH+M;
+  const k=2,c=document.createElement('canvas');c.width=W*k;c.height=H*k;
+  const g=c.getContext('2d');g.scale(k,k);
+  const FF='Barlow, Arial, sans-serif',FC="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif";
+  const line=(a,b,c2,d2)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c2,d2);g.stroke()};
+  const hatch=(hx,hy,w,h)=>{g.save();g.beginPath();g.rect(hx,hy,w,h);g.clip();g.strokeStyle='#ddd3c8';g.lineWidth=1;for(let t=-h;t<w;t+=6)line(hx+t,hy+h,hx+t+h,hy);g.restore()};
+  const stripe=(sx,sy,w,h)=>{g.save();g.beginPath();g.rect(sx,sy,w,h);g.clip();g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=3;for(let t=-h;t<w;t+=9)line(sx+t,sy+h,sx+t+h,sy);g.restore()};
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='middle';
+  g.fillStyle='#3a2416';g.fillRect(0,0,W,M+TH-8);
+  g.fillStyle='#fbf4ea';g.font='700 30px '+FC;g.fillText('Organigramme de production',M,M+16);
+  g.fillStyle='#e2cdb5';g.font='500 15px '+FF;g.fillText('TP boulangerie — 1re Bac Pro · mardi 12h30–18h · mercredi 8h–12h30',M,M+40);
+  const m=S.meta,d=m.date?new Date(m.date+'T12:00').toLocaleDateString('fr-FR'):'—';
+  g.fillStyle='#22170f';g.font='600 15px '+FF;
+  g.fillText('Nom(s) : '+(m.nom||'—')+'      Date : '+d+'      TP n° : '+(m.tp||'—'),M,M+TH+MH/2-4);
+  const nt=SLOTS.findIndex(s=>s.d==='nuit'),me=nt+1;
+  g.fillStyle='#f1ebe4';g.fillRect(M,y0,gridR-M,DH+HH);
+  g.fillStyle='#22170f';g.font='700 16px '+FC;g.textAlign='center';
+  g.fillText('MARDI · 12h30 – 18h',(xs[0]+xs[nt])/2,y0+DH/2);
+  g.fillText('Nuit',xs[nt]+NWN/2,y0+(DH+HH)/2);
+  g.fillText('MERCREDI · 8h – 12h30',(xs[me]+gridR)/2,y0+DH/2);
+  g.textAlign='left';g.font='700 15px '+FF;g.fillText('Produit / tâche',M+8,y0+(DH+HH)/2);
+  g.font='600 11px '+FF;
+  SLOTS.forEach((s,i)=>{if(s.d==='nuit')return;g.save();g.translate(xs[i]+CW/2,y0+DH+HH-4);g.rotate(-Math.PI/2);g.fillStyle=s.m%60===0?'#22170f':'#8a7b6f';g.fillText(fmt(s.m),0,0);g.restore()});
+  rows.forEach((row,r)=>{
+    const y=gy+r*CH;
+    g.fillStyle=r%2?'#fbf8f4':'#fff';g.fillRect(M,y,gridR-M,CH);
+    g.fillStyle='#22170f';g.font='600 14px '+FF;g.textAlign='left';g.fillText(fit(g,row.n||'—',NW-16),M+8,y+CH/2);
+    SLOTS.forEach((s,i)=>{const w=s.d==='nuit'?NWN:CW,p=row.c[i];
+      if(p&&PHM[p]){g.fillStyle=PHM[p].c;g.fillRect(xs[i],y+1,w,CH-2);if(!ACT.has(p))stripe(xs[i],y+1,w,CH-2);g.fillStyle=DARK.has(p)?'#fff':'#1a1a1a';g.font='700 10px '+FF;g.textAlign='center';g.fillText(CODE[p],xs[i]+w/2,y+CH/2+1)}
+      else if(s.d==='nuit'||s.hab||s.arr)hatch(xs[i],y,w,CH)});
+  });
+  const yh=gy+rows.length*CH,yb=yh+CH;
+  g.fillStyle='#6d6158';g.font='italic 500 13px '+FF;g.textAlign='left';g.fillText('Temps fixes (M, H)',M+8,yh+CH/2);
+  SLOTS.forEach((s,i)=>{if(s.hab||s.arr){g.fillStyle=s.arr?'#6d6158':'#3a2416';g.fillRect(xs[i],yh+1,CW,CH-2);g.fillStyle='#fff';g.font='700 11px '+FF;g.textAlign='center';g.fillText(s.arr?'M':'H',xs[i]+CW/2,yh+CH/2+1)}});
+  g.lineWidth=1;g.strokeStyle='#e6ded5';
+  for(let r=0;r<=rows.length+1;r++)line(M,gy+r*CH,gridR,gy+r*CH);
+  SLOTS.forEach((s,i)=>{const big=s.d==='nuit'||i===me;g.strokeStyle=(big||s.m%60===0)?'#9b8b7d':'#ece5dd';g.lineWidth=big?2:1;line(xs[i],y0+DH,xs[i],yb)});
+  g.strokeStyle='#3a2416';g.lineWidth=2;line(M+NW,y0,M+NW,yb);line(M,gy,gridR,gy);line(M,yh,gridR,yh);g.strokeRect(M,y0,gridR-M,yb-y0);
+  let ly=yb+20;g.textAlign='left';g.fillStyle='#3a2416';g.font='700 14px '+FF;g.fillText('Légende   ·   M = mise en place d’arrivée   ·   H = habillage   ·   hachuré = phase passive',M,ly+8);ly+=30;
+  const colW=(gridR-M)/legCols;
+  PH.forEach((p,i)=>{const cx=M+Math.floor(i/legRows)*colW,cy=ly+(i%legRows)*LH;
+    g.fillStyle=p.c;g.fillRect(cx,cy-8,30,16);if(p.g==='p')stripe(cx,cy-8,30,16);g.fillStyle=DARK.has(p.k)?'#fff':'#1a1a1a';g.font='700 10px '+FF;g.textAlign='center';g.fillText(CODE[p.k],cx+15,cy);
+    g.textAlign='left';g.fillStyle='#22170f';g.font='500 13px '+FF;g.fillText(p.n,cx+38,cy)});
+  return c;
+}
+function fileName(){
+  const sl=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return 'organigramme_'+(sl(S.meta.nom)||'eleve')+(S.meta.tp?'_TP'+sl(S.meta.tp):'');
+}
+document.getElementById('png').addEventListener('click',async()=>{
+  const note=document.getElementById('imgnote');
+  try{
+    const url=(await makeCanvas()).toDataURL('image/png');
+    document.getElementById('imgprev').src=url;document.getElementById('imgout').style.display='block';
+    const a=document.createElement('a');a.href=url;a.download=fileName()+'.png';document.body.appendChild(a);a.click();a.remove();
+    note.textContent='Image téléchargée. Si rien ne se passe (sur téléphone), fais un appui long sur l\u2019image ci-dessous puis « Enregistrer ».';
+  }catch(e){note.textContent='Le téléchargement n\u2019a pas marché : fais une capture d\u2019écran.';document.getElementById('imgout').style.display='block'}
+});
+document.getElementById('pdf').addEventListener('click',async()=>{
+  const img=document.getElementById('printimg');
+  img.onload=()=>{document.title=fileName();setTimeout(()=>{window.print();document.title='Organigramme TP 1re'},50)};
+  img.src=(await makeCanvas()).toDataURL('image/png');
+});
+if(TPC){document.getElementById('back').href='tp/#'+TPID;document.querySelector('.sub').textContent=TPC.t+' · mardi 12h30–18h · mercredi 8h–12h30';document.title='Organigramme · '+TPC.t}
+renderPal();renderHead();renderBody();
+if(VUE){const v=document.getElementById('vue');v.style.display='block';v.textContent='Organigramme reçu de '+(S.meta.nom||'(sans nom)')+' : consultation. Tes modifications ici ne sont pas enregistrées.';document.getElementById('send').style.display='none';document.title='Organigramme de '+(S.meta.nom||'élève')}
+document.getElementById('send').addEventListener('click',()=>{
+  const msg=document.getElementById('sendmsg'),nom=(S.meta.nom||'').trim();
+  if(typeof envoiDirect!=='function'){msg.style.color='#b3261e';msg.textContent='Recharge la page puis réessaie.';return}
+  if(nom.split(/\s+/).length<2){msg.style.color='#b3261e';msg.textContent='Écris ton prénom et ton nom en haut de la page avant d\u2019envoyer.';const n=document.getElementById('m-nom');n.focus();n.scrollIntoView({block:'center'});return}
+  const filled=S.rows.filter(r=>Object.keys(r.c).length).length;
+  if(!filled){msg.style.color='#b3261e';msg.textContent='Ton organigramme est vide : remplis-le avant de l\u2019envoyer.';return}
+  const lien=location.origin+location.pathname+'#voir='+b64e(JSON.stringify(pack(S)));
+  const m=S.meta,d=m.date?new Date(m.date+'T12:00').toLocaleDateString('fr-FR'):'';
+  envoiDirect({nom,classe:'1re',jeu:'Organigramme'+(m.tp?' TP '+m.tp:''),resultat:(d?'Semaine du '+d+' · ':'')+filled+' ligne'+(filled>1?'s':'')+' remplie'+(filled>1?'s':''),detail:summary(),lien});
+  msg.style.color='#2F6B4F';msg.textContent='Organigramme envoyé à M. Perrier. Tu peux encore le modifier et le renvoyer si besoin.';
+});
+}
+</script>
+<script src="assets/envoi.js?v=2"></script>
+</body>
+</html>
